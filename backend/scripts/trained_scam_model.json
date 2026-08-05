@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "version": "1.0.4",
+    "compiledAt": "2026-07-28T10:08:34.077Z",
+    "recordCount": 14285
+  },
+  "threatMatrix": {
+    "urgent_fee": 0.94,
+    "whatsapp_interview": 0.88,
+    "guaranteed_placement": 0.91,
+    "unprofessional_domain": 0.97
+  }
+}

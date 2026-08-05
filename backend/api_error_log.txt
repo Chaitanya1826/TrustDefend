@@ -5,3 +5,5 @@ ApiError: {"error":{"code":404,"message":"models/gemini-1.5-flash is not found f
     at async Models.generateContent (C:\Users\chait\.gemini\antigravity-ide\scratch\TrustDefend\backend\node_modules\@google\genai\dist\node\index.cjs:14781:24)
     at async generateWithWaterfall (C:\Users\chait\.gemini\antigravity-ide\scratch\TrustDefend\backend\src\controllers\verificationController.js:70:16)
     at async analyzeOpportunity (C:\Users\chait\.gemini\antigravity-ide\scratch\TrustDefend\backend\src\controllers\verificationController.js:474:28)
+Model gemini-2.5-flash (Key 1) Error: {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}
+Model gemini-2.5-flash (Key 2) Error: {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}

@@ -16,6 +16,28 @@ TrustDefend is a proactive, AI-powered cybersecurity platform built on the MERN 
 * **Artificial Intelligence**: Google Gemini (LLMs for NLP & OCR)
 * **Storage**: Cloudinary (Zero-trust Blob Storage)
 
+## 📂 Project Structure
+
+```text
+TrustDefend/
+├── backend/                  # Node.js & Express API
+│   ├── src/
+│   │   ├── controllers/      # Route logic & AI processing
+│   │   ├── models/           # MongoDB Mongoose schemas
+│   │   └── routes/           # API route definitions
+│   ├── scripts/              # Utility and training scripts
+│   ├── .env                  # Backend Secrets (Ignored in Git)
+│   └── index.js              # Server entry point
+│
+└── frontend/                 # React.js SPA
+    ├── src/
+    │   ├── components/       # Reusable UI components
+    │   ├── pages/            # Main application views (Dashboard, Verify, etc.)
+    │   └── assets/           # Images and static files
+    ├── .env                  # Frontend Secrets (Ignored in Git)
+    └── index.html            # App entry point
+```
+
 ## ⚙️ How to Run Locally
 
 ### 1. Start the Backend
