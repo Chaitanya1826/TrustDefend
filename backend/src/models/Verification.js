@@ -36,7 +36,11 @@ const verificationSchema = new mongoose.Schema({
     },
     
     // Community feature
-    isPublic: { type: Boolean, default: false }
+    isPublic: { type: Boolean, default: false },
+    
+    // Cryptographic Evidence Integrity (SHA-256 Forensic Fingerprint)
+    documentHash: { type: String, default: null },
+    documentHashAlgorithm: { type: String, default: 'SHA-256' }
 }, {
     timestamps: true
 });

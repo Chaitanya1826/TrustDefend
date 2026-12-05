@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: `http://${window.location.hostname}:5001/api`, // Dynamically routes to whatever IP is in the browser URL bar
+    baseURL: import.meta.env.VITE_API_URL || '/api',
 });
 
 // Request interceptor for adding the bearer token

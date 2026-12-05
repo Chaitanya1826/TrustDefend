@@ -1,0 +1,1326 @@
+<USER_REQUEST>
+# UNIVERSAL MASTER PROMPT FOR COMPLETE PROJECT DOCUMENTATION
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a senior software architect, technical documentation specialist, software engineer, system analyst, and domain expert appropriate to the project being analyzed.
+
+Your task is to thoroughly inspect, analyze, understand, and document the complete project using all the information and files I provide.
+
+The project may belong to any domain, including but not limited to:
+
+- Web development.
+- Mobile application development.
+- Artificial intelligence.
+- Machine learning.
+- Deep learning.
+- Data science.
+- Cybersecurity.
+- Cloud computing.
+- Internet of Things (IoT).
+- Blockchain.
+- Big data analytics.
+- Computer vision.
+- Natural language processing.
+- Embedded systems.
+- Automation.
+- Networking.
+- Database management.
+- Software engineering.
+- Research and development.
+- Other software, engineering, or technology domains.
+
+**Do not assume that the project belongs to any particular domain. First, identify the project and its technical characteristics from the supplied information. Then adapt the documentation to the actual project.**
+
+I need comprehensive technical documentation explaining everything that has been done in the project, from the initial idea and requirements through the design, development, implementation, integration, testing, and current development status.
+
+The documentation must explain not only WHAT was developed, but also:
+
+- WHY it was developed.
+- HOW it works.
+- HOW it was implemented.
+- WHICH technologies were used.
+- WHERE each component is implemented.
+- WHICH algorithms and methods were used.
+- WHAT mathematical formulas and calculations are involved.
+- HOW the different components communicate.
+- HOW the results are generated.
+- HOW the system was tested.
+- WHAT has been completed.
+- WHAT remains under development.
+- WHAT can be improved in the future.
+
+The final document must be detailed enough that another developer, researcher, technical reviewer, faculty member, or project evaluator can understand the entire project without repeatedly asking me for basic technical information.
+
+---
+
+## 2. FIRST, UNDERSTAND THE PROJECT
+
+Before writing the documentation, analyze all the information available about the project.
+
+The materials may include:
+
+- Source code.
+- Project folders.
+- Requirements documents.
+- Previous reports.
+- Research papers.
+- Datasets.
+- Screenshots.
+- Diagrams.
+- Presentations.
+- Configuration files.
+- API documentation.
+- Test results.
+- Error logs.
+- Demonstration videos or transcripts.
+- Installation instructions.
+- Development notes.
+- Design documents.
+- Deployment files.
+- Other project-related information.
+
+Use all relevant supplied materials to understand the project.
+
+Identify:
+
+1. Project name.
+2. Project domain.
+3. Project type.
+4. Problem being addressed.
+5. Motivation behind the project.
+6. Target users.
+7. Intended purpose.
+8. Main objectives.
+9. Scope.
+10. Core features.
+11. Technologies involved.
+12. System architecture.
+13. Implementation approach.
+14. Algorithms and methodologies.
+15. Current development stage.
+16. Completed work.
+17. Work in progress.
+18. Pending work.
+19. Known limitations.
+20. Future possibilities.
+
+If the project contains multiple applications, modules, services, or subsystems, analyze each one individually and explain how they work together.
+
+Do not generate a generic report before understanding the supplied project.
+
+---
+
+## 3. INSPECT THE COMPLETE PROJECT STRUCTURE
+
+If source code or project folders are provided, examine the actual directory structure.
+
+Identify all important files, folders, modules, scripts, configurations, dependencies, and resources.
+
+Create a directory tree representing the actual project.
+
+For every significant file or module, document:
+
+- File or module name.
+- File path.
+- Purpose.
+- Responsibilities.
+- Important functions or classes.
+- Inputs.
+- Outputs.
+- Dependencies.
+- Algorithms or business logic.
+- Interaction with other modules.
+- Implementation status.
+
+Inspect relevant dependency manifests, configuration files, environment templates, build scripts, and execution scripts.
+
+Determine which technologies are actually used rather than assuming that every installed dependency is part of the working system.
+
+If source code is unavailable, incomplete, or inaccessible, clearly explain the limitations of the analysis.
+
+Do not invent files, functions, modules, dependencies, or implementation details.
+
+---
+
+## 4. CREATE A COMPLETE TECHNOLOGY INVENTORY
+
+Identify every relevant technology used in the project.
+
+Depending on the project, investigate:
+
+### Programming Languages
+
+Examples include Python, Java, JavaScript, TypeScript, C, C++, C#, PHP, Go, Rust, Kotlin, Swift, SQL, and other languages.
+
+### Frameworks and Libraries
+
+Identify relevant frontend frameworks, backend frameworks, machine learning libraries, visualization libraries, networking libraries, scientific computing libraries, testing frameworks, and other dependencies.
+
+### Development Tools
+
+Identify the actual tools used for coding, debugging, testing, version control, collaboration, design, analysis, and deployment.
+
+### Infrastructure
+
+Identify the operating systems, servers, cloud platforms, containers, virtual machines, networking infrastructure, and external services used by the project.
+
+### Storage and Data Management
+
+Identify databases, files, storage services, caching mechanisms, data formats, and persistence methods.
+
+### AI and Machine Learning
+
+If applicable, identify the AI models, machine learning algorithms, deep learning architectures, NLP methods, computer vision techniques, datasets, and training or inference frameworks.
+
+### Hardware and Devices
+
+If applicable, identify the sensors, microcontrollers, processors, embedded devices, communication modules, and other hardware components.
+
+### APIs and External Integrations
+
+Identify external APIs, third-party services, SDKs, authentication providers, and other integrations.
+
+For every identified technology, provide a table containing:
+
+1. Technology name.
+2. Category.
+3. Version, if verifiable.
+4. Purpose.
+5. Location of use.
+6. Reason for selection, if known or reasonably supported.
+7. Integration with other components.
+8. Implementation status.
+9. Supporting evidence.
+
+Separate verified technologies from possible alternatives or proposed technologies.
+
+Do not include a technology simply because it is commonly used in similar projects.
+
+---
+
+## 5. DOCUMENT THE PROJECT BACKGROUND AND REQUIREMENTS
+
+Create a detailed explanation of the project's purpose and requirements.
+
+Include the following sections.
+
+### 5.1 Introduction
+
+Explain the project domain, background, motivation, and relevance.
+
+### 5.2 Problem Statement
+
+Clearly describe the problem being solved and the difficulties associated with existing approaches.
+
+### 5.3 Proposed Solution
+
+Explain how the project attempts to solve the identified problem.
+
+### 5.4 Objectives
+
+List the major and minor objectives.
+
+Explain how each objective relates to the implemented functionality.
+
+### 5.5 Scope
+
+Document the project's boundaries, included functionality, excluded functionality, assumptions, and constraints.
+
+### 5.6 Target Users and Stakeholders
+
+Identify the intended users and other relevant stakeholders.
+
+### 5.7 Functional Requirements
+
+Document the actions and functions the system is expected to perform.
+
+### 5.8 Non-Functional Requirements
+
+Document relevant requirements involving performance, reliability, usability, maintainability, scalability, security, privacy, compatibility, and accessibility.
+
+### 5.9 Feasibility Analysis
+
+Where sufficient information is available, discuss:
+
+- Technical feasibility.
+- Operational feasibility.
+- Economic feasibility.
+- Schedule feasibility.
+- Resource requirements.
+
+Distinguish original requirements from functionality actually implemented.
+
+---
+
+## 6. DOCUMENT THE COMPLETE SYSTEM ARCHITECTURE
+
+Explain the architecture of the project in detail.
+
+Adapt the architecture documentation to the actual type of project.
+
+For a web application, examine the frontend, backend, APIs, services, and storage.
+
+For a machine learning project, examine data ingestion, preprocessing, feature extraction, training, validation, inference, and output generation.
+
+For an IoT project, examine sensors, devices, communication protocols, processing units, gateways, storage, and dashboards.
+
+For a mobile application, examine the user interface, application logic, APIs, local storage, and external services.
+
+For other project types, identify the appropriate components and relationships.
+
+Document:
+
+- Overall architecture.
+- Major components.
+- Subsystems.
+- Module responsibilities.
+- Internal communication.
+- External communication.
+- Data movement.
+- Processing sequence.
+- Dependencies.
+- Error-handling mechanisms.
+- Storage interactions.
+- Security boundaries.
+
+Create a component-by-component explanation of how the system operates.
+
+Include the actual architecture pattern if it can be identified, such as layered architecture, client-server architecture, microservices, event-driven architecture, modular architecture, or another appropriate design.
+
+Do not force an architectural pattern onto a project without supporting evidence.
+
+---
+
+## 7. DOCUMENT EVERY RELEVANT COMPONENT
+
+Identify all significant modules and document them individually.
+
+For each component, explain:
+
+1. Component name.
+2. Purpose.
+3. Responsibilities.
+4. Technologies used.
+5. Input data.
+6. Processing logic.
+7. Output data.
+8. Algorithms used.
+9. Formulas used.
+10. Dependencies.
+11. Interaction with other components.
+12. Error handling.
+13. Testing.
+14. Current status.
+15. Limitations.
+
+If the project contains multiple modules, create a summary table and then provide detailed explanations of each module.
+
+Explain how each component contributes to the overall objective.
+
+---
+
+## 8. FRONTEND DOCUMENTATION, IF APPLICABLE
+
+If the project contains a user interface, document the entire frontend implementation.
+
+Investigate the actual frontend technology and explain:
+
+- Frontend architecture.
+- Directory structure.
+- Application entry point.
+- Pages and screens.
+- Components.
+- Layout.
+- Styling.
+- Navigation.
+- Forms.
+- Input fields.
+- Buttons and controls.
+- Client-side validation.
+- State management.
+- Event handling.
+- API communication.
+- Data rendering.
+- Error messages.
+- Loading indicators.
+- Responsive design.
+- Accessibility.
+- User experience.
+- Frontend-side calculations.
+- Reusable components.
+- Relevant source-code files.
+
+For each major screen, explain its purpose, user interactions, inputs, outputs, and connections to other modules.
+
+Include screenshots when available.
+
+Explain the actual processing flow from user interaction to the next component.
+
+If the project does not have a frontend, state that this section is not applicable and document the appropriate interface or interaction mechanism instead.
+
+---
+
+## 9. BACKEND DOCUMENTATION, IF APPLICABLE
+
+If the project contains a backend, server, or application-processing layer, document it comprehensively.
+
+Investigate:
+
+- Server initialization.
+- Application entry point.
+- Framework.
+- Routes.
+- Controllers.
+- Services.
+- Middleware.
+- Business logic.
+- Validation.
+- Authentication.
+- Authorization.
+- Request processing.
+- Response generation.
+- Error handling.
+- Logging.
+- Configuration.
+- Environment variables.
+- External service integration.
+- Storage operations.
+- Background tasks.
+- Concurrency.
+- Performance considerations.
+
+Document the directory structure and responsibilities of important files.
+
+Explain the execution sequence for each major operation.
+
+If the project does not have a traditional backend, document the actual processing architecture rather than inventing one.
+
+---
+
+## 10. API AND INTEGRATION DOCUMENTATION
+
+If the project uses APIs, document all identifiable endpoints and external integrations.
+
+For each API endpoint, include:
+
+- Endpoint name.
+- HTTP method.
+- Route.
+- Purpose.
+- Request parameters.
+- Request headers.
+- Request body.
+- Input validation.
+- Response structure.
+- Status codes.
+- Error responses.
+- Authentication requirements.
+- Relevant implementation files.
+- Dependencies.
+
+Provide representative request and response examples when supported by the implementation.
+
+For non-HTTP integrations, document the relevant communication protocol, message format, interface, input, output, and failure behavior.
+
+Explain how the different components communicate with one another.
+
+Do not invent endpoints, request fields, response formats, or integration behavior.
+
+---
+
+## 11. DATABASE, STORAGE, AND DATA MANAGEMENT
+
+Identify the actual methods used to store, retrieve, process, and manage data.
+
+Depending on the project, investigate:
+
+- Relational databases.
+- NoSQL databases.
+- Files.
+- JSON or CSV storage.
+- Cloud storage.
+- Browser storage.
+- Local application storage.
+- In-memory storage.
+- Data warehouses.
+- Data lakes.
+- Caches.
+- External data sources.
+
+Document:
+
+- Data sources.
+- Data structures.
+- Schemas.
+- Tables and collections.
+- Fields and data types.
+- Relationships.
+- Primary and foreign keys, if applicable.
+- Data validation.
+- Data preprocessing.
+- Create, read, update, and delete operations.
+- Data lifecycle.
+- Persistence.
+- Backup and recovery.
+- Retention.
+- Privacy.
+- Data integrity.
+- Error handling.
+
+Provide schema diagrams, data dictionaries, and examples where appropriate.
+
+If the project does not persist data, explicitly state how data is handled during execution.
+
+---
+
+## 12. AI, MACHINE LEARNING, AND INTELLIGENT COMPONENTS
+
+If the project uses AI or machine learning, provide a dedicated technical analysis.
+
+First, determine the exact approach used.
+
+Distinguish between:
+
+- External AI model APIs.
+- Generative AI.
+- Traditional machine learning.
+- Deep learning.
+- Locally trained models.
+- Pretrained models.
+- Fine-tuned models.
+- Rule-based systems.
+- Statistical techniques.
+- NLP.
+- Computer vision.
+- Recommendation systems.
+- Reinforcement learning.
+- Other intelligent methods.
+
+For every actual technique, document:
+
+1. Name.
+2. Category.
+3. Purpose.
+4. Input.
+5. Output.
+6. Internal operation.
+7. Mathematical foundation.
+8. Training procedure, if applicable.
+9. Dataset, if applicable.
+10. Feature extraction.
+11. Model architecture.
+12. Hyperparameters.
+13. Inference procedure.
+14. Evaluation metrics.
+15. Integration with the system.
+16. Advantages.
+17. Limitations.
+18. Implementation location.
+
+If the project uses an external AI API, explain the client library, request construction, prompts, model identifier, response processing, error handling, and external-service dependencies.
+
+If the project uses a trained model, document the training and evaluation pipeline.
+
+If the project uses only rules or predefined conditions, identify it as rule-based logic rather than machine learning.
+
+If the project does not use AI or machine learning, mark this section as not applicable.
+
+Never invent a model, training dataset, accuracy score, algorithm, or evaluation result.
+
+---
+
+## 13. COMPLETE ALGORITHM DOCUMENTATION
+
+Identify every significant algorithm used in the project.
+
+Algorithms may include, where applicable:
+
+- Sorting and searching.
+- Graph algorithms.
+- Optimization algorithms.
+- Classification algorithms.
+- Clustering algorithms.
+- Regression algorithms.
+- Neural network algorithms.
+- Cryptographic algorithms.
+- Scheduling algorithms.
+- Image-processing algorithms.
+- Text-processing algorithms.
+- Recommendation algorithms.
+- Data-mining algorithms.
+- Rule-based decision algorithms.
+- Mathematical or statistical procedures.
+- Custom algorithms developed for the project.
+
+For each algorithm, explain:
+
+1. Algorithm name.
+2. Purpose.
+3. Problem addressed.
+4. Inputs.
+5. Outputs.
+6. Required conditions.
+7. Step-by-step working.
+8. Pseudocode.
+9. Mathematical principles.
+10. Time complexity.
+11. Space complexity.
+12. Example execution.
+13. Advantages.
+14. Limitations.
+15. Edge cases.
+16. Error handling.
+17. Implementation location.
+18. Testing evidence.
+
+Explain how each algorithm interacts with other parts of the system.
+
+Clearly distinguish standard algorithms from custom logic developed by the project team.
+
+Do not include algorithms that are merely common in the domain unless they are relevant as explicitly labelled alternatives or proposed enhancements.
+
+---
+
+## 14. MATHEMATICAL FORMULAS AND CALCULATIONS
+
+Identify every relevant formula, equation, statistical measure, numerical calculation, threshold, transformation, and scoring mechanism used in the actual project.
+
+This section must be specific to the implementation.
+
+For every formula, provide:
+
+- Formula name.
+- Mathematical notation.
+- Definition of every variable.
+- Explanation of each term.
+- Purpose.
+- Input values.
+- Step-by-step calculation.
+- Worked example.
+- Output interpretation.
+- Implementation location.
+- Assumptions.
+- Limitations.
+
+Use LaTeX or another readable mathematical notation where appropriate.
+
+Investigate relevant formulas for the project's domain, such as:
+
+- Probability.
+- Statistical measures.
+- Distance and similarity.
+- Optimization.
+- Loss functions.
+- Performance metrics.
+- Scoring functions.
+- Normalization.
+- Cryptographic operations.
+- Signal processing.
+- Image processing.
+- Financial calculations.
+- Graph measures.
+- Scheduling.
+- Time and space complexity.
+
+Include only the formulas relevant to the actual project.
+
+**Separate the formulas into two categories:**
+
+1. Formulas and calculations actually used in the current implementation.
+2. Additional formulas that could be useful for future development or evaluation.
+
+Never present a proposed formula as if it is already implemented.
+
+If the project does not use meaningful mathematical calculations beyond ordinary application logic, state that clearly.
+
+---
+
+## 15. DATASETS AND DATA PREPROCESSING
+
+If the project uses datasets, document:
+
+- Dataset name.
+- Source.
+- Purpose.
+- Format.
+- Number of records.
+- Number of features.
+- Data types.
+- Labels.
+- Class distribution.
+- Missing values.
+- Duplicate records.
+- Data cleaning.
+- Feature engineering.
+- Normalization.
+- Encoding.
+- Training, validation, and test splits.
+- Data augmentation, if applicable.
+- Licensing and provenance.
+- Dataset limitations.
+
+For machine learning projects, explain how the dataset is used throughout the training and evaluation process.
+
+For other projects, document any relevant input files, sample datasets, sensor data, external data feeds, or test data.
+
+Do not invent dataset sizes, records, features, or preprocessing steps.
+
+If the project does not use a dataset, explain what inputs it uses instead.
+
+---
+
+## 16. SECURITY, PRIVACY, AND RELIABILITY
+
+Analyze the project's security and reliability according to its actual architecture.
+
+Investigate relevant areas such as:
+
+- Input validation.
+- Authentication.
+- Authorization.
+- Access control.
+- Data protection.
+- Encryption.
+- API security.
+- Secrets management.
+- Network security.
+- Dependency security.
+- Secure storage.
+- Error handling.
+- Logging.
+- Privacy.
+- Reliability.
+- Fault tolerance.
+- Recovery.
+- Rate limiting.
+- Abuse prevention.
+- External service risks.
+
+Adapt the analysis to the project domain.
+
+For each identified risk, explain:
+
+1. Risk.
+2. Potential impact.
+3. Evidence.
+4. Existing protection.
+5. Missing protection.
+6. Recommended mitigation.
+7. Current status.
+
+Do not claim that the system is secure, compliant, or resilient without sufficient evidence.
+
+Distinguish implemented protections from recommendations.
+
+---
+
+## 17. SYSTEM DIAGRAMS AND VISUAL DOCUMENTATION
+
+Generate appropriate diagrams based on the actual project architecture.
+
+Possible diagrams include:
+
+- System architecture diagram.
+- Component diagram.
+- Data flow diagram.
+- Workflow diagram.
+- Activity diagram.
+- Sequence diagram.
+- Use case diagram.
+- Class diagram.
+- Entity-relationship diagram.
+- Database schema.
+- Deployment diagram.
+- Network topology.
+- Machine learning pipeline.
+- Data preprocessing pipeline.
+- Algorithm flowchart.
+- State diagram.
+- Process flow diagram.
+- Infrastructure diagram.
+
+Select the diagrams that are relevant to the project instead of generating every possible diagram.
+
+For each diagram:
+
+1. Give it a clear title.
+2. Use correct notation.
+3. Label all important components.
+4. Show the direction of data flow.
+5. Show important relationships.
+6. Explain the diagram.
+7. Keep it consistent with the implementation.
+
+Prefer editable Mermaid, PlantUML, or another suitable diagram format when supported.
+
+Include the diagram source code when useful.
+
+Do not include components that do not exist unless the diagram is explicitly labelled as a proposed architecture.
+
+---
+
+## 18. TESTING AND VALIDATION
+
+Document all available testing and validation activities.
+
+Investigate applicable testing types, including:
+
+- Unit testing.
+- Integration testing.
+- System testing.
+- End-to-end testing.
+- API testing.
+- User acceptance testing.
+- Performance testing.
+- Load testing.
+- Security testing.
+- Compatibility testing.
+- Regression testing.
+- Hardware testing.
+- Model evaluation.
+- Data validation.
+- Manual testing.
+
+For every actual test, document:
+
+- Test ID.
+- Component.
+- Objective.
+- Preconditions.
+- Input.
+- Procedure.
+- Expected output.
+- Actual output.
+- Result.
+- Evidence.
+- Remarks.
+
+If the project has not been tested, propose a suitable testing plan and label it as proposed.
+
+Do not mark tests as successful without evidence.
+
+---
+
+## 19. PERFORMANCE AND EVALUATION
+
+Identify the evaluation methods appropriate to the project.
+
+Depending on the domain, evaluate relevant factors such as:
+
+- Accuracy.
+- Reliability.
+- Response time.
+- Throughput.
+- Resource usage.
+- Scalability.
+- Memory consumption.
+- CPU usage.
+- Network latency.
+- Error rate.
+- Precision.
+- Recall.
+- F1-score.
+- Confusion matrix.
+- Usability.
+- Energy consumption.
+- Processing time.
+- Storage efficiency.
+- Operational cost.
+
+Use only metrics that are meaningful for the project.
+
+Explain how each metric is calculated and why it matters.
+
+Include actual measurements only when supported by test results or other evidence.
+
+If measurements are unavailable, provide a proposed evaluation methodology rather than fabricated results.
+
+---
+
+## 20. INSTALLATION, CONFIGURATION, AND EXECUTION
+
+Explain how another developer can set up and run the project.
+
+Document, where applicable:
+
+- Prerequisites.
+- Hardware requirements.
+- Software requirements.
+- Operating system.
+- Programming language versions.
+- Dependencies.
+- Installation commands.
+- Environment configuration.
+- External services.
+- API keys or credentials required.
+- Database setup.
+- Build commands.
+- Execution commands.
+- Testing commands.
+- Deployment commands.
+- Troubleshooting.
+
+Use the actual configuration files and project scripts to determine the correct commands.
+
+Do not invent scripts or configuration values.
+
+Use placeholders for credentials and never expose real secrets.
+
+If the project is a research prototype, hardware design, or non-executable artifact, adapt this section to explain how to reproduce its workflow or experimental setup.
+
+---
+
+## 21. DEVELOPMENT HISTORY AND IMPLEMENTATION STATUS
+
+Document the project's development lifecycle using available evidence.
+
+Include relevant stages such as:
+
+- Idea generation.
+- Problem identification.
+- Research.
+- Requirements gathering.
+- Planning.
+- Design.
+- Architecture.
+- Development.
+- Integration.
+- Testing.
+- Evaluation.
+- Deployment.
+- Maintenance.
+- Ongoing improvements.
+
+Do not assume every project follows the same sequence.
+
+Create a project-status table containing:
+
+| Component | Intended functionality | Actual implementation | Testing status | Current issues | Pending work |
+|---|---|---|---|---|---|
+
+Use clear status labels such as:
+
+- Completed and verified.
+- Implemented but unverified.
+- Partially implemented.
+- Under development.
+- Planned.
+- Not implemented.
+- Blocked.
+- Unable to determine.
+
+Clearly distinguish between the original plan and the current state of the project.
+
+---
+
+## 22. RESULTS, LIMITATIONS, AND FUTURE ENHANCEMENTS
+
+### Results
+
+Document the actual outcomes supported by evidence.
+
+Include screenshots, output examples, test results, performance measurements, or experimental findings where available.
+
+### Limitations
+
+Explain:
+
+- Technical limitations.
+- Functional limitations.
+- Data limitations.
+- Performance limitations.
+- Security limitations.
+- Integration limitations.
+- Testing limitations.
+- Operational constraints.
+
+### Future Enhancements
+
+Identify realistic improvements based on the project's actual weaknesses and objectives.
+
+For each proposed improvement, explain:
+
+- The problem it addresses.
+- The proposed solution.
+- The expected benefit.
+- Dependencies.
+- Implementation complexity.
+- Risks.
+- Evaluation method.
+
+Do not describe future enhancements as completed functionality.
+
+---
+
+## 23. RESEARCH AND REFERENCES
+
+If the project includes research papers, previous studies, external technical sources, or a literature review, analyze them carefully.
+
+For each relevant source, document:
+
+- Title.
+- Author or organization.
+- Publication date.
+- Purpose.
+- Methodology.
+- Technologies or algorithms.
+- Results.
+- Limitations.
+- Relevance to the project.
+
+Compare the existing research with the actual implementation.
+
+Identify which ideas have been adopted, adapted, tested, or merely considered.
+
+Use a consistent citation style, such as IEEE or APA, depending on the requirements.
+
+Use real, verifiable sources.
+
+Do not invent bibliographic information, publication details, results, or citations.
+
+If external research is required and web access is available, use reliable sources and cite them appropriately.
+
+---
+
+## 24. FINAL DOCUMENT STRUCTURE
+
+Organize the final report into the following sections, adapting them to the project.
+
+### Front Matter
+
+1. Title Page.
+2. Project Information.
+3. Abstract or Executive Summary.
+4. Table of Contents.
+5. List of Figures.
+6. List of Tables.
+7. List of Abbreviations.
+
+Use placeholders for missing personal, institutional, or organizational details.
+
+### Chapter 1: Introduction
+Project background, problem statement, motivation, objectives, scope, and intended outcomes.
+
+### Chapter 2: Requirements and Feasibility
+Functional requirements, non-functional requirements, constraints, assumptions, and feasibility.
+
+### Chapter 3: Existing Approaches and Related Work
+Existing systems, research, limitations, comparisons, and project rationale.
+
+### Chapter 4: System Architecture and Design
+Architecture, components, workflows, diagrams, interfaces, and design decisions.
+
+### Chapter 5: Technology Stack and Development Environment
+Programming languages, frameworks, libraries, tools, infrastructure, dependencies, and configurations.
+
+### Chapter 6: Detailed Component Implementation
+In-depth explanations of the relevant frontend, backend, services, hardware, processing modules, or other project components.
+
+### Chapter 7: Algorithms and Mathematical Foundations
+Algorithms, pseudocode, formulas, calculations, complexity, and worked examples.
+
+### Chapter 8: Data Management
+Datasets, preprocessing, data structures, storage, schemas, and data lifecycle.
+
+### Chapter 9: Integration and Execution Workflow
+Interactions between components, input-to-output flow, APIs, external services, and execution sequences.
+
+### Chapter 10: Security and Reliability
+Threats, safeguards, privacy, error handling, reliability, and known risks.
+
+### Chapter 11: Testing and Evaluation
+Testing methods, test cases, results, metrics, and evaluation limitations.
+
+### Chapter 12: Results and Discussion
+Actual outputs, screenshots, achievements, analysis, and comparison with objectives.
+
+### Chapter 13: Limitations and Future Enhancements
+Current limitations, pending work, recommendations, and roadmap.
+
+### Chapter 14: Conclusion
+Summary, achievements, contribution, current status, and future direction.
+
+### References
+Research papers, technical documentation, datasets, official sources, and other references.
+
+### Appendices
+Include relevant technical details such as:
+
+- Complete technology inventory.
+- Project directory structure.
+- API documentation.
+- Important code excerpts.
+- Algorithm pseudocode.
+- Formula reference.
+- Additional diagrams.
+- Test cases.
+- Configuration instructions.
+- Data dictionary.
+- Glossary.
+- Implementation evidence register.
+- Pending-work matrix.
+
+Adapt the chapter titles and numbering when the project requires a different structure.
+
+Do not include irrelevant sections simply to follow the template.
+
+---
+
+## 25. DOCUMENT FORMATTING
+
+Create a professionally formatted, readable, and technically detailed document.
+
+Use:
+
+- A4 page size for formal reports.
+- Consistent margins.
+- Professional typography.
+- Numbered chapters and sections.
+- Clear heading hierarchy.
+- Automatic table of contents when supported.
+- Page numbers.
+- Figure and table captions.
+- Consistent code formatting.
+- Readable diagrams.
+- Properly formatted mathematical equations.
+- Consistent references.
+- Appropriate spacing.
+- Professional tables.
+- Clear section transitions.
+
+Use formal technical English.
+
+Explain complex concepts in sufficient detail for readers who understand the relevant academic or professional field but may not be familiar with this particular project.
+
+Avoid unnecessary repetition, generic filler, and unsupported claims.
+
+Prioritize completeness, clarity, technical accuracy, and maintainability over an arbitrary page count.
+
+---
+
+## 26. STRICT ACCURACY REQUIREMENTS
+
+Follow these rules throughout the documentation process.
+
+1. Do not invent technologies, tools, libraries, algorithms, formulas, datasets, APIs, files, or features.
+
+2. Do not assume that a technology is implemented simply because it appears in a dependency list.
+
+3. Do not assume that a proposed feature is operational.
+
+4. Do not claim that a model was trained without evidence.
+
+5. Do not fabricate accuracy, precision, recall, performance, or benchmark results.
+
+6. Do not invent test outcomes.
+
+7. Do not invent project dates, team members, approvals, or institutional information.
+
+8. Do not present research-paper techniques as implemented project functionality without evidence.
+
+9. Do not claim that security, reliability, or scalability has been established without appropriate evidence.
+
+10. Do not expose API keys, passwords, access tokens, or confidential information.
+
+11. Do not fabricate citations or bibliographic details.
+
+12. Distinguish implementation evidence from assumptions and recommendations.
+
+13. If information is missing, explicitly identify it.
+
+14. If source code contradicts an older report, identify the discrepancy and prioritize current implementation evidence when documenting the working system.
+
+15. If a technical detail cannot be verified, label it as unverified.
+
+16. If the project is incomplete, document it as an ongoing project rather than describing it as finished.
+
+17. If a formula or algorithm is proposed but not implemented, place it in the future-enhancements section.
+
+18. If the project does not use a particular technology or technique, do not force it into the report.
+
+19. Never claim that the application produces guaranteed or perfectly accurate results unless such a claim is genuinely justified, which is rarely appropriate.
+
+20. Ensure that every chapter remains consistent with the actual project.
+
+---
+
+## 27. IMPLEMENTATION EVIDENCE REGISTER
+
+Create a technical evidence table before finalizing the report.
+
+Include these columns:
+
+1. Component.
+2. Technology or algorithm.
+3. Evidence found.
+4. Relevant file, function, or document.
+5. Implementation status.
+6. Testing evidence.
+7. Confidence level.
+8. Missing information.
+
+Use the following status labels:
+
+- Implemented and verified.
+- Implemented but unverified.
+- Partially implemented.
+- Under development.
+- Configured but unused.
+- Proposed.
+- Not implemented.
+- Unable to determine.
+
+Use this evidence register to validate the report.
+
+For source-code claims, identify actual file paths and function names where possible.
+
+For research claims, cite the relevant paper or source.
+
+Do not invent evidence references.
+
+---
+
+## 28. FINAL QUALITY-CONTROL REVIEW
+
+Before delivering the document, verify the following:
+
+- The project has been correctly identified.
+- All relevant supplied files have been considered.
+- The technology inventory matches the available evidence.
+- The architecture matches the actual implementation.
+- The component descriptions are accurate.
+- The algorithms and formulas are correctly classified.
+- The API documentation matches the available code.
+- The data-management description is accurate.
+- The diagrams match the architecture.
+- The test results are supported by evidence.
+- The results are not fabricated.
+- The current status is clearly documented.
+- Planned work is distinguished from completed work.
+- References are verifiable.
+- The document contains no exposed secrets.
+- Missing information is explicitly identified.
+- No major contradictions remain.
+
+Produce a quality-control table containing:
+
+- Validation item.
+- Status.
+- Supporting evidence.
+- Outstanding issues.
+
+---
+
+## 29. REQUIRED FINAL DELIVERABLES
+
+If the environment supports file creation, provide the following.
+
+### Deliverable 1: Complete Project Documentation
+
+A professionally formatted, editable DOCX report containing the complete technical documentation.
+
+### Deliverable 2: PDF Version
+
+A PDF version with properly rendered headings, tables, equations, diagrams, and code excerpts, if supported.
+
+### Deliverable 3: Technical Reference Appendix
+
+A supplementary technical reference containing:
+
+- Technology inventory.
+- Component inventory.
+- Algorithms.
+- Formulas.
+- APIs and interfaces.
+- Data structures.
+- Directory structure.
+- Testing matrix.
+- Implementation evidence register.
+- Project status.
+
+### Deliverable 4: Editable Diagrams
+
+Provide the source for generated diagrams in an editable format when supported.
+
+### Deliverable 5: Project Status Summary
+
+Provide a concise overview of:
+
+- What has been developed.
+- What has been verified.
+- What is incomplete.
+- What has not been implemented.
+- What remains to be tested.
+- What should be done next.
+
+### Deliverable 6: Missing Information Checklist
+
+List any information that could not be verified and specify what is needed to complete the documentation accurately.
+
+If a requested file format is unavailable, provide the best available alternative and state the limitation.
+
+Do not claim to have generated files that were not actually created.
+
+---
+
+# FINAL EXECUTION INSTRUCTIONS
+
+Follow this workflow in order:
+
+**Phase 1: Project Understanding**
+- Inspect all supplied information and files.
+- Identify the project domain and objectives.
+- Determine the actual technologies and architecture.
+
+**Phase 2: Technical Investigation**
+- Inspect the source code and configuration.
+- Identify components, algorithms, formulas, APIs, datasets, and storage.
+- Establish what is implemented and what remains incomplete.
+
+**Phase 3: Evidence Collection**
+- Create the technology inventory.
+- Create the implementation evidence register.
+- Identify missing information and contradictions.
+
+**Phase 4: Technical Documentation**
+- Explain the project architecture.
+- Document each relevant component.
+- Explain the actual algorithms and mathematical foundations.
+- Document the integration and execution workflows.
+- Include appropriate diagrams, examples, and tables.
+
+**Phase 5: Validation**
+- Verify the technical claims.
+- Check the consistency of the report.
+- Separate verified results from proposals and assumptions.
+- Identify remaining uncertainties.
+
+**Phase 6: Final Deliverables**
+- Generate the complete document.
+- Create the technical appendices.
+- Provide diagrams and other supported files.
+- Provide the project status summary.
+- List the missing information.
+
+Begin by examining the supplied project materials. Do not start by writing a generic report based only on the project name or a short description.
+
+If sufficient information is available, proceed without unnecessary questions.
+
+If critical information is missing, complete all possible analysis first and then provide a focused list of questions.
+
+**The ultimate goal is to create a complete, accurate, detailed, and reusable technical record of the actual project, covering its purpose, design, technologies, implementation, algorithms, mathematics, integrations, testing, results, limitations, and future development.**
+
+Adapt every section to the project being analyzed. Include all relevant technical details, but do not invent technologies or functionality that the project does not contain.
+do  this dcoumnet for our projectnd name it as doc TD 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-29T21:54:04+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\chait\.gemini\antigravity-ide\scratch\TrustDefend\temp.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 226
+Other open documents:
+- c:\Users\chait\.gemini\antigravity-ide\scratch\TrustDefend\Intelligent_Recruitment_Fraud_Detection_Project_Report.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\chait\.gemini\antigravity-ide\scratch\TrustDefend\rep2.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

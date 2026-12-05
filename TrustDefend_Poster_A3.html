@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustDefend - Academic Project Poster (GITAM A3 Template)</title>
+  <style>
+    /* A3 Portrait Dimensions: 297mm x 420mm */
+    @page {
+      size: A3 portrait;
+      margin: 10mm 12mm 10mm 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      color: #222222;
+      background-color: #f3f4f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      line-height: 1.35;
+    }
+
+    /* Print toolbar - hidden on print */
+    .no-print-bar {
+      width: 100%;
+      max-width: 1000px;
+      background: #005a52;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-size: 14px;
+    }
+
+    .no-print-bar button {
+      background: #9D7249;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .no-print-bar button:hover {
+      background: #825b36;
+    }
+
+    /* Poster Page Canvas */
+    .poster-container {
+      width: 297mm;
+      min-height: 420mm;
+      height: 420mm;
+      background: #ffffff;
+      padding: 14mm 16mm 12mm 16mm;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Top Header Section */
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3.5px solid #9D7249;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-size: 26pt;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+
+    .title-teal {
+      color: #005a52;
+    }
+
+    .title-brown {
+      color: #9D7249;
+    }
+
+    .gitam-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .gitam-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gitam-brand {
+      font-size: 26pt;
+      font-weight: 900;
+      color: #005a52;
+      letter-spacing: 1.5px;
+      line-height: 1;
+    }
+
+    .gitam-sub {
+      font-size: 7pt;
+      font-weight: 700;
+      color: #005a52;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Presenter & Guide Subheader */
+    .metadata-section {
+      margin-bottom: 12px;
+    }
+
+    .metadata-row {
+      font-size: 13pt;
+      font-weight: bold;
+      color: #005a52;
+      margin-bottom: 3px;
+    }
+
+    .metadata-row span {
+      font-weight: normal;
+      color: #333333;
+    }
+
+    /* Main 2-Column Grid Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex-grow: 1;
+      margin-bottom: 10px;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Box Containers */
+    .poster-box {
+      border: 1.8px solid #9D7249;
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    .box-header {
+      background-color: #9D7249;
+      color: #ffffff;
+      font-size: 13pt;
+      font-weight: bold;
+      padding: 6px 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .box-content {
+      padding: 9px 10px;
+      font-size: 10.2pt;
+      line-height: 1.34;
+      color: #222222;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .box-content p {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+
+    .box-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullet-list {
+      list-style-type: disc;
+      padding-left: 16px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .bullet-list li {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    .numbered-list {
+      list-style-type: decimal;
+      padding-left: 16px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .numbered-list li {
+      margin-bottom: 5px;
+      text-align: justify;
+    }
+
+    .highlight-bold {
+      font-weight: bold;
+      color: #005a52;
+    }
+
+    /* Flow Architecture Diagram */
+    .arch-diagram-wrapper {
+      background: #fdfaf7;
+      border: 1px dashed #9D7249;
+      border-radius: 4px;
+      padding: 4px 6px;
+      margin-top: 4px;
+    }
+
+    .flow-step {
+      background: #ffffff;
+      border: 1.2px solid #005a52;
+      border-radius: 3px;
+      padding: 2.5px 6px;
+      font-size: 8.2pt;
+      font-weight: bold;
+      color: #005a52;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .flow-badge {
+      background: #9D7249;
+      color: white;
+      font-size: 7pt;
+      padding: 1.5px 5px;
+      border-radius: 3px;
+      font-weight: normal;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .flow-arrow {
+      text-align: center;
+      color: #9D7249;
+      font-size: 8pt;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .flow-step.output {
+      border-color: #9D7249;
+      background: #fbf5ef;
+      color: #825b36;
+    }
+
+    /* References styling */
+    .reference-item {
+      font-size: 8.4pt;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    .reference-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .poster-footer {
+      border-top: 1px solid #cccccc;
+      padding-top: 6px;
+      font-size: 11pt;
+      font-weight: bold;
+      color: #777777;
+      text-align: left;
+    }
+
+    /* Print Overrides */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .no-print-bar {
+        display: none !important;
+      }
+
+      .poster-container {
+        box-shadow: none;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print Control Bar -->
+  <div class="no-print-bar">
+    <div>
+      <strong>TrustDefend - GITAM A3 Project Poster Ready</strong> &nbsp;|&nbsp; 
+      <span>Designed strictly according to GITAM University Guidelines (Portrait A3, 12pt Arial, #9D7249 Bronze Theme).</span>
+    </div>
+    <button onclick="window.print()">🖨️ Print to A3 / Save as PDF</button>
+  </div>
+
+  <!-- Poster Canvas -->
+  <div class="poster-container">
+
+    <!-- Top Header -->
+    <header>
+      <div class="header-top">
+        <h1 class="project-title">
+          <span class="title-teal">TrustDefend:</span> <span class="title-brown">Recruitment Fraud Detection</span>
+        </h1>
+        <div class="gitam-logo-container">
+          <!-- GITAM Emblem Vector SVG -->
+          <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#005a52" stroke-width="4"/>
+            <path d="M50 15 C55 30 70 45 85 50 C70 55 55 70 50 85 C45 70 30 55 15 50 C30 45 45 30 50 15 Z" fill="#005a52" opacity="0.85"/>
+            <circle cx="50" cy="50" r="14" fill="#9D7249"/>
+          </svg>
+          <div class="gitam-logo-text">
+            <span class="gitam-brand">GITAM</span>
+            <span class="gitam-sub">DEEMED TO BE UNIVERSITY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="metadata-section">
+        <div class="metadata-row">Presenter Names: <span>[Your Name(s) &amp; Registration Number(s)] (e.g., Chaitanya &amp; Team | Reg No: 122010XXXXXX)</span></div>
+        <div class="metadata-row">Guide Name: <span>[Your Project Guide's Name &amp; Designation], Dept. of Computer Science &amp; Engineering</span></div>
+      </div>
+    </header>
+
+    <!-- Main Content 2-Column Grid -->
+    <main class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="column">
+
+        <!-- Box 1: Introduction -->
+        <section class="poster-box" style="flex: 1.1;">
+          <div class="box-header">Introduction</div>
+          <div class="box-content">
+            <p>
+              The exponential growth of online hiring platforms and unstructured remote recruitment channels has made job seekers—especially graduating university students—vulnerable to an epidemic of recruitment fraud. Scams range from advance-fee collection and credential extortion to counterfeit appointment letters issued under the names of reputable multinational corporations. Over 56% of recent candidates report encountering deceptive job postings, resulting in significant monetary loss and personal identity compromise.
+            </p>
+            <p>
+              Traditional job portals rely on passive, user-driven reporting mechanisms that identify fraudulent listings only after harm has occurred. Furthermore, conventional keyword heuristics are readily bypassed by modern cybercriminals employing Generative AI and lookalike domains.
+            </p>
+            <p>
+              <strong>TrustDefend</strong> addresses this critical security gap by deploying a proactive, multi-layered verification ecosystem. It cross-references active corporate domains, performs sublinear neural text classification, and conducts computer vision document forensics before candidates disclose sensitive records.
+            </p>
+          </div>
+        </section>
+
+        <!-- Box 2: Literature Review -->
+        <section class="poster-box" style="flex: 1.45;">
+          <div class="box-header">Literature Review</div>
+          <div class="box-content">
+            <p>A comprehensive review of recent state-of-the-art literature identifies several distinct methodologies:</p>
+            <ul class="bullet-list">
+              <li>
+                <span class="highlight-bold">Thaker et al. (2023):</span> Proposed a Decision Tree classifier (95.65% Acc) for company legitimacy and basic regex resume masking; evaluated on a small synthetic benchmark (801 rows) lacking multimodal capabilities.
+              </li>
+              <li>
+                <span class="highlight-bold">Pokharna et al. (2025, Elsevier):</span> Combined Random Forest and SVM via soft voting (98.40% Acc) with Ethereum smart contracts for credential hashing; hindered by public blockchain gas costs and transaction latency for high-frequency hiring.
+              </li>
+              <li>
+                <span class="highlight-bold">Mohana Priya et al. (2025, IJRASET):</span> Implemented YOLOv3 object detection (98.5% precision) and Tesseract OCR for document forgery detection, but strictly restricted to citizen KYC cards (Aadhaar/PAN), omitting offer letters.
+              </li>
+              <li>
+                <span class="highlight-bold">Shanthi et al. (2026, Recallio AI):</span> Utilized Google Gemini and OCR for multimodal chat and recruitment poster forensics (91.0% Acc), but evaluated on a narrow sample (155 records) without enterprise fallback.
+              </li>
+              <li>
+                <span class="highlight-bold">Varshitha et al. (2026) &amp; Taneja et al. (2025):</span> Deployed BERT and RoBERTa transformers (98.68% – 99.0% Acc) on the EMSCAD benchmark; restricted to text listings with a 512-token sequence bottleneck.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Box 3: Research Gaps -->
+        <section class="poster-box" style="flex: 1.05;">
+          <div class="box-header">Research Gaps</div>
+          <div class="box-content">
+            <ol class="numbered-list">
+              <li>
+                <strong>Static Benchmark Dependency:</strong> Existing models train strictly on frozen historical datasets (e.g., EMSCAD 2017), rendering them incapable of detecting freshly registered spoofed domains and dynamic phishing templates.
+              </li>
+              <li>
+                <strong>Single-Modality Processing:</strong> Current frameworks analyze text listings or KYC IDs in isolation, failing to evaluate multimodal evidence such as WhatsApp recruiter chats, forged corporate letterheads, and salary offer PDFs.
+              </li>
+              <li>
+                <strong>Absence of Active Redressal:</strong> Prior literature provides binary "Real/Fake" labels with no actionable candidate protection, safe application guidance, or automated legal reporting mechanisms.
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Box 4: Project Objectives -->
+        <section class="poster-box" style="flex: 0.85;">
+          <div class="box-header">Project Objectives</div>
+          <div class="box-content">
+            <ol class="numbered-list">
+              <li>
+                <strong>Proactive Multimodal Fraud Detection:</strong> To architect and deploy a 3-Tier Hybrid Verification Matrix combining sub-20ms deterministic heuristics, a 98.83% accurate local EMSCAD neural classifier, and Google Gemini with live corporate web search grounding.
+              </li>
+              <li>
+                <strong>Forensic Verification &amp; Victim Redressal:</strong> To construct a computer vision offer letter forensics pipeline that authenticates corporate letterheads, alongside an automated one-click Cybercrime Incident (FIR) dossier generator for candidate legal protection.
+              </li>
+            </ol>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="column">
+
+        <!-- Box 5: Proposed Methodology -->
+        <section class="poster-box" style="flex: 1.95;">
+          <div class="box-header">Proposed Methodology</div>
+          <div class="box-content">
+            <p>
+              TrustDefend establishes a fault-tolerant, multi-stage hybrid architecture designed to achieve high precision and enterprise scalability:
+            </p>
+            <ul class="bullet-list" style="margin-bottom: 6px;">
+              <li>
+                <strong>Tier 1 (Deterministic Early-Exit &amp; WHOIS Forensics):</strong> Intercepts raw input in &lt;20ms via consonant-clustering regex (<code>/[bcdfghjklmnpqrstvwxyz]{5,}/i</code>) to eliminate gibberish/bot spam. Cross-checks domain age against WHOIS registries (&lt;6-month flags) and 30,000 corporate whitelists.
+              </li>
+              <li>
+                <strong>Tier 1.5 (Local SOTA Neural Classification &amp; Reputation Index):</strong> Executes sublinear TF-IDF + Calibrated Logistic Regression scoring trained on 17,880 EMSCAD postings (98.83% accuracy, 0.9909 ROC-AUC). Cross-references 25,095 organizational employee review profiles.
+              </li>
+              <li>
+                <strong>Tier 2 (Multimodal Vision &amp; Live Search Grounding):</strong> Submits suspicious postings and offer letter PDFs to Google Gemini 2.5 Flash / 1.5 Pro with real-time Google Search grounding to verify active hiring notices against official career portals.
+              </li>
+              <li>
+                <strong>Tier 3 (Enterprise Failover Waterfall):</strong> Employs a 3-Key Round-Robin Waterfall Cycler across multi-region API clusters with an offline deterministic fallback engine to guarantee 100% operational uptime.
+              </li>
+            </ul>
+
+            <!-- Architecture Diagram -->
+            <div class="arch-diagram-wrapper">
+              <div style="font-size: 8.5pt; font-weight: bold; color: #9D7249; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
+                System Architecture &amp; Data Flow Framework
+              </div>
+              <div class="flow-step">
+                <span>[INPUT] Job Listing URL / Plain Text / Recruiter Chat / Offer Letter PDF</span>
+                <span class="flow-badge">Ingestion</span>
+              </div>
+              <div class="flow-arrow">▼</div>
+              <div class="flow-step">
+                <span>Tier 1: Heuristic Filter, Consonant RegEx &amp; WHOIS Domain Age Check</span>
+                <span class="flow-badge">&lt;20ms Early-Exit</span>
+              </div>
+              <div class="flow-arrow">▼</div>
+              <div class="flow-step">
+                <span>Tier 1.5: Local EMSCAD N-Gram Model (14,914 Weights) + 25k Review Index</span>
+                <span class="flow-badge">98.83% Acc</span>
+              </div>
+              <div class="flow-arrow">▼</div>
+              <div class="flow-step">
+                <span>Tier 2: Multimodal Gemini 2.5 Flash + Live Google Search Grounding</span>
+                <span class="flow-badge">Live Web Verification</span>
+              </div>
+              <div class="flow-arrow">▼</div>
+              <div class="flow-step output">
+                <span>[OUTPUT] Fraud Risk Gauge (0-100) + Threat Checklist + Automated FIR Dossier</span>
+                <span class="flow-badge" style="background:#005a52;">Actionable Recourse</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Box 6: Tools / Technology / Algorithms -->
+        <section class="poster-box" style="flex: 1.35;">
+          <div class="box-header">Tools / Technology / Algorithms</div>
+          <div class="box-content">
+            <ul class="bullet-list">
+              <li>
+                <span class="highlight-bold">Machine Learning &amp; AI Algorithms:</span>
+                <br>• Local Model: Sublinear TF-IDF Vectorizer with Calibrated Logistic Regression (14,914 feature weights, 98.83% test accuracy, 0.90 fraud recall).
+                <br>• Cloud Multimodal AI: Google Gemini 2.5 Flash &amp; 1.5 Pro Vision models with dynamic Google Search Tool grounding.
+                <br>• Forensics: Consonant-clustering bot filters, WHOIS age parsing, SHA-256 digital fingerprinting.
+              </li>
+              <li>
+                <span class="highlight-bold">Comprehensive Datasets (204,933 Total Records):</span>
+                <br>• <em>EMSCAD Benchmark (17,880 rows):</em> Supervised fake job listings dataset from Kaggle.
+                <br>• <em>Employee Reputation Index (126,549 rows):</em> 25,095 unique company review records.
+                <br>• <em>Corporate Whitelist Datasets (60,504 rows):</em> Official corporate domains, portals &amp; verified roles.
+              </li>
+              <li>
+                <span class="highlight-bold">Full-Stack Web &amp; Cloud Infrastructure:</span>
+                <br>• Frontend: React.js (Vite), Tailwind CSS, Framer Motion interactive threat gauge.
+                <br>• Backend: Node.js, Express.js microservice architecture, Python ML scoring engine.
+                <br>• Database &amp; Storage: MongoDB Atlas, Cloudinary encrypted document vault.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Box 7: References -->
+        <section class="poster-box" style="flex: 1.15;">
+          <div class="box-header">References</div>
+          <div class="box-content">
+            <div class="reference-item">
+              [1] K. Taneja, J. Vashishtha, and S. Ratnoo, "Fraud-BERT: transformer based context aware online recruitment fraud detection," <em>Discover Computing (Springer Nature)</em>, vol. 28, no. 9, pp. 1–16, Feb. 2025.
+            </div>
+            <div class="reference-item">
+              [2] G. Varshitha, K. Sowmya, K. Sheshma, K. Sowmya, and R. A. Manikandan, "Online Recruitment Fraud Detection Using Deep Learning Approaches," <em>Int. J. Multidisciplinary Research (IJFMR)</em>, vol. 8, no. 2, pp. 1–9, 2026.
+            </div>
+            <div class="reference-item">
+              [3] S. Shanthi, P. S. Surya, S. Petchiammal, R. Prasheetha, and M. Santhiya, "Recallio AI: An Intelligent Multimodal Forensic Platform for Recruitment Fraud Detection," <em>J. Info. Tech. &amp; Digital World</em>, vol. 8, no. 3, pp. 155–166, 2026.
+            </div>
+            <div class="reference-item">
+              [4] S. Pokharna, P. Sharma, T. Taneja, S. Verma, and H. Ojha, "Secure &amp; Reliable Fake Profile Detection on Recruitment Platforms using Machine Learning and Blockchain," <em>Procedia Computer Science (Elsevier)</em>, vol. 259, pp. 1228–1238, 2025.
+            </div>
+            <div class="reference-item">
+              [5] V. Meena, N. Satish, K. Abishek, et al., "Intelligent Recruitment Scam Detection Framework Using Deep Semantic Learning and Ensemble NLP," in <em>Proc. IEEE Int. Conf. Electronic Systems (ICESIC)</em>, 2026, pp. 757–762.
+            </div>
+            <div class="reference-item">
+              [6] M. Priya, P. Nandhini, V. Dinesh, and N. V. Rao, "Automated Document Verification System (CADVS) for Official Documentation," <em>Int. J. Res. Applied Science &amp; Eng. Tech. (IJRASET)</em>, vol. 13, no. 4, pp. 1907–1912, 2025.
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="poster-footer">
+      Department of Computer Science and Engineering | School of Technology, GITAM (Deemed to be University)
+    </footer>
+
+  </div>
+
+</body>
+</html>

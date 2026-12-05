@@ -90,18 +90,24 @@ export default function Login() {
     try {
       setLoading(true);
       setError('');
+      if (!credentialResponse?.credential) {
+        throw new Error('No identity token received from Google. Please try again.');
+      }
       const response = await api.post('/auth/google', { credential: credentialResponse.credential });
       localStorage.setItem('userInfo', JSON.stringify(response.data));
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Google authentication failed');
+      console.error('Google Sign-In Error:', err);
+      const errorMsg = err.response?.data?.message || (err.message === 'Network Error' ? 'Cannot connect to authentication server. Please ensure the backend is running.' : err.message) || 'Google authentication failed. Please try again.';
+      setError(errorMsg);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleGoogleError = () => {
-    setError('Google Sign-In was unsuccessful. Please try again.');
+  const handleGoogleError = (error) => {
+    console.error('Google OAuth Popup Error:', error);
+    setError('Google Sign-In was unsuccessful. Please check your browser popup blocker and try again.');
   };
 
   return (

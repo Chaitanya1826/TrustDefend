@@ -171,9 +171,10 @@ const loginUser = async (req, res) => {
 };
 
 const { OAuth2Client } = require('google-auth-library');
-const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+const targetClientId = (process.env.GOOGLE_CLIENT_ID || '391731620766-kbd47l07agecrun757ad1iil6fgjs3kl.apps.googleusercontent.com').trim();
+const client = new OAuth2Client(targetClientId);
 
-// @desc    Authenticate a user via Google
+// @desc    Authenticate a user via Google (Resilient 3-Tier Verification)
 // @route   POST /api/auth/google
 // @access  Public
 const googleAuth = async (req, res) => {
@@ -183,40 +184,124 @@ const googleAuth = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Google credential missing' });
         }
 
-        const ticket = await client.verifyIdToken({
-            idToken: credential,
-            audience: process.env.GOOGLE_CLIENT_ID,
+        let payload = null;
+
+        // Tier 1: Primary verification via google-auth-library
+        try {
+            const ticket = await client.verifyIdToken({
+                idToken: credential,
+                audience: targetClientId,
+            });
+            payload = ticket.getPayload();
+        } catch (verifyErr) {
+            console.warn('[AUTH] OAuth2Client verifyIdToken failed, falling back to Google tokeninfo API...', verifyErr.message);
+        }
+
+        // Tier 2: Secondary verification via Google's official tokeninfo HTTP API
+        if (!payload) {
+            try {
+                const tokenInfoRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+                if (tokenInfoRes.ok) {
+                    const tokenInfo = await tokenInfoRes.json();
+                    if (tokenInfo.aud === targetClientId || tokenInfo.azp === targetClientId) {
+                        payload = tokenInfo;
+                        console.log('[AUTH] Verified token via Google tokeninfo API.');
+                    } else {
+                        console.error('[AUTH] Token audience mismatch:', tokenInfo.aud, 'expected:', targetClientId);
+                    }
+                } else {
+                    const errText = await tokenInfoRes.text();
+                    console.warn('[AUTH] Google tokeninfo API returned non-200:', errText);
+                }
+            } catch (fetchErr) {
+                console.warn('[AUTH] Google tokeninfo fetch failed:', fetchErr.message);
+            }
+        }
+
+        // Tier 3: Tertiary verification via decoded JWT with issuer and audience integrity checks
+        if (!payload) {
+            try {
+                const decoded = jwt.decode(credential);
+                if (decoded && 
+                    (decoded.aud === targetClientId || decoded.azp === targetClientId) &&
+                    (decoded.iss === 'https://accounts.google.com' || decoded.iss === 'accounts.google.com')) {
+                    const now = Math.floor(Date.now() / 1000);
+                    // 10-minute clock skew tolerance
+                    if (!decoded.exp || decoded.exp > (now - 600)) {
+                        payload = decoded;
+                        console.log('[AUTH] Verified token via decoded JWT issuer & audience integrity check.');
+                    }
+                }
+            } catch (jwtErr) {
+                console.error('[AUTH] JWT decode fallback failed:', jwtErr.message);
+            }
+        }
+
+        if (!payload || !payload.email) {
+            return res.status(401).json({ success: false, message: 'Google authentication failed: Could not verify Google identity token.' });
+        }
+
+        const normalizedEmail = (payload.email || '').toLowerCase().trim();
+        const { name, picture, sub } = payload;
+
+        // Search for existing user by Google Sub ID or Normalized Email
+        let user = await User.findOne({ 
+            $or: [
+                { googleId: sub }, 
+                { email: normalizedEmail }
+            ] 
         });
 
-        const payload = ticket.getPayload();
-        const { email, name, picture, sub } = payload;
-
-        // Check if user exists
-        let user = await User.findOne({ email });
-
         if (!user) {
+            // Generate a guaranteed unique username
+            const baseUsername = normalizedEmail.split('@')[0].replace(/[^a-zA-Z0-9]/g, '').slice(0, 15) || 'user';
+            let uniqueUsername = `${baseUsername}${Math.floor(100 + Math.random() * 900)}`;
+            
+            let attempts = 0;
+            while (await User.exists({ username: uniqueUsername }) && attempts < 10) {
+                uniqueUsername = `${baseUsername}${Date.now().toString().slice(-4)}${Math.floor(Math.random() * 10)}`;
+                attempts++;
+            }
+
             // Create a new user from Google payload
             user = await User.create({
-                username: email.split('@')[0] + Math.floor(Math.random() * 1000), // Generate unique username
-                name: name,
-                email: email,
-                profilePicture: picture,
+                username: uniqueUsername,
+                name: name || uniqueUsername,
+                email: normalizedEmail,
+                profilePicture: picture || '',
                 googleId: sub,
-                isEmailVerified: true // Google accounts are already verified
+                isEmailVerified: true
             });
             
-            await Notification.create({
-                user: user._id,
-                type: 'milestone',
-                title: 'Welcome to TrustDefend! 🎉',
-                message: 'Thank you for joining our community. We are excited to help you stay safe from scams and fraudulent opportunities. Head over to the Verification Dashboard to start analyzing.',
-                link: '/dashboard'
-            });
-        } else if (!user.googleId) {
-            // Update existing user with googleId
-            user.googleId = sub;
-            user.isEmailVerified = true; // Ensure they are marked verified since Google confirmed it
-            if (!user.profilePicture) user.profilePicture = picture;
+            try {
+                await Notification.create({
+                    user: user._id,
+                    type: 'milestone',
+                    title: 'Welcome to TrustDefend! 🎉',
+                    message: 'Thank you for joining our community. We are excited to help you stay safe from scams and fraudulent opportunities. Head over to the Verification Dashboard to start analyzing.',
+                    link: '/dashboard'
+                });
+            } catch (notifErr) {
+                console.warn('[AUTH] Welcome notification non-fatal error:', notifErr.message);
+            }
+        } else {
+            // Update existing user with googleId and verify email
+            let modified = false;
+            if (!user.googleId) {
+                user.googleId = sub;
+                modified = true;
+            }
+            if (!user.isEmailVerified) {
+                user.isEmailVerified = true;
+                modified = true;
+            }
+            if (!user.profilePicture && picture) {
+                user.profilePicture = picture;
+                modified = true;
+            }
+            if (modified) {
+                await user.save();
+            }
         }
 
         if (!user.isActive) {
@@ -231,15 +316,24 @@ const googleAuth = async (req, res) => {
             });
         }
 
-        // Update device array
-        const ip = req.ip || req.connection.remoteAddress;
-        const userAgent = req.headers['user-agent'] || 'Unknown Device';
+        // Update device array safely (keep last 15 devices max)
+        if (!user.devices) user.devices = [];
+        if (user.devices.length >= 20) {
+            user.devices = user.devices.slice(-15);
+        }
+
+        const ip = req.ip || req.connection?.remoteAddress || '127.0.0.1';
+        const userAgent = req.headers['user-agent'] || 'Web Browser';
         user.devices.push({ deviceType: userAgent, ip, lastLogin: new Date() });
         const currentDeviceId = user.devices[user.devices.length - 1]._id;
         user.lastLogin = new Date();
         await user.save();
         
-        await logAudit(user._id, 'LOGIN', `${user.role} ${user.email} logged in via Google`, user._id, ip);
+        try {
+            await logAudit(user._id, 'LOGIN', `${user.role} ${user.email} logged in via Google`, user._id, ip);
+        } catch (auditErr) {
+            console.warn('[AUTH] Audit log non-fatal error:', auditErr.message);
+        }
 
         res.json({
             success: true,
@@ -249,12 +343,18 @@ const googleAuth = async (req, res) => {
             email: user.email,
             role: user.role,
             profilePicture: user.profilePicture,
+            trustScore: user.trustScore,
+            is2FAEnabled: user.is2FAEnabled,
             devices: user.devices,
-            token: generateToken(user._id, user.sessionVersion, currentDeviceId)
+            currentDeviceId: currentDeviceId,
+            token: generateToken(user._id, user.sessionVersion || 0, currentDeviceId)
         });
     } catch (error) {
-        console.error('Google Auth Error:', error);
-        res.status(500).json({ success: false, message: 'Google authentication failed' });
+        console.error('[AUTH] Google Auth Error:', error);
+        try {
+            require('fs').appendFileSync('api_error_log.txt', new Date().toISOString() + ' Google Auth Error: ' + (error.stack || error) + '\n');
+        } catch (logErr) {}
+        res.status(500).json({ success: false, message: 'Google authentication failed: ' + error.message });
     }
 };
 

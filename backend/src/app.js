@@ -6,8 +6,14 @@ const rateLimit = require('express-rate-limit');
 
 const app = express();
 
-// Security Middlewares
-app.use(helmet());
+// Trust reverse proxy headers (Cloudflare Tunnel, Vite proxy, Render, etc.)
+app.set('trust proxy', 1);
+
+// Security Middlewares - allow Google OAuth popups to communicate back to parent window
+app.use(helmet({
+    crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
+    crossOriginEmbedderPolicy: false
+}));
 app.use(cors({
     origin: '*', // For development. Update in production
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],

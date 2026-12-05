@@ -1,3 +1,6 @@
 node_modules
 .env
 .DS_Store
+preprocessed_unlabelled_data_bert.xlsx
+fake_job_postings.csv
+api_error_log.txt

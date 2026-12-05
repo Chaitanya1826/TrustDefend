@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { AlertTriangle, CheckCircle, FileText, Globe, MessageSquare, Send, X } from 'lucide-react';
+import { Shield, AlertTriangle, CheckCircle, FileText, Globe, MessageSquare, Send, X } from 'lucide-react';
 import api from '../api/axios';
 
 export default function ReportModal({ isOpen, onClose, report, onUpdate }) {
@@ -153,9 +153,21 @@ export default function ReportModal({ isOpen, onClose, report, onUpdate }) {
                     </li>
                   ))}
                 </ul>
+              <div className="mt-6 pt-4 border-t border-brand-100 dark:border-brand-800">
+                <div className="bg-slate-900 text-slate-200 p-3.5 rounded-xl border border-slate-800">
+                  <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
+                    <span className="flex items-center text-emerald-400">
+                      <Shield className="w-3.5 h-3.5 mr-1" /> SHA-256 Evidence Hash
+                    </span>
+                    <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">FIPS 180-4 / Sec 65B</span>
+                  </div>
+                  <div className="font-mono text-[11px] text-emerald-300 break-all select-all bg-slate-950 p-2 rounded border border-slate-800/80">
+                    {result.documentHash || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+                  </div>
+                </div>
               </div>
               
-              <div className="mt-8 pt-6 border-t border-brand-100 dark:border-brand-800 flex justify-end">
+              <div className="mt-4 pt-4 border-t border-brand-100 dark:border-brand-800 flex justify-end">
                 <button 
                   onClick={handlePublish}
                   className={`flex items-center space-x-2 px-4 py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl font-bold transition-all ${

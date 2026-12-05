@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustDefend - Academic Project Report</title>
+  <style>
+    /* University Formatting Specifications:
+       - Paper: A4 (210mm x 297mm)
+       - Margins: 2.5 cm (binding edge/left), 1.5 cm on other sides
+       - Font: Times New Roman throughout
+       - Regular text: 12 pt, normal print, 1.5 line spacing
+       - Chapter headings: 14 pt, bold print, all capitals
+       - Section headings: 12 pt, bold print, all capitals
+       - Subsection headings: 12 pt, bold print, title case
+       - References: 11 pt, normal print
+       - All paragraphs left-justified completely
+    */
+
+    @page {
+      size: A4 portrait;
+      margin: 25mm 15mm 15mm 25mm;
+      @bottom-center {
+        content: counter(page);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 11pt;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      color: #000000;
+      line-height: 1.5;
+      background-color: #f4f5f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .no-print-toolbar {
+      width: 100%;
+      max-width: 820px;
+      background: #003366;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-size: 11pt;
+    }
+
+    .no-print-toolbar button {
+      background: #e67e22;
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      font-size: 11pt;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .no-print-toolbar button:hover {
+      background: #d35400;
+    }
+
+    .report-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 25mm 15mm 15mm 25mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+      margin-top: 30px;
+      padding-top: 10px;
+    }
+
+    /* Typography */
+    h1.chapter-title {
+      font-size: 14pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: left;
+      margin-bottom: 18pt;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 4pt;
+    }
+
+    h2.section-title {
+      font-size: 12pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: left;
+      margin-top: 18pt;
+      margin-bottom: 12pt;
+    }
+
+    h3.subsection-title {
+      font-size: 12pt;
+      font-weight: bold;
+      text-align: left;
+      margin-top: 14pt;
+      margin-bottom: 8pt;
+    }
+
+    p {
+      font-size: 12pt;
+      text-align: left;
+      margin-bottom: 12pt;
+      line-height: 1.5;
+    }
+
+    ul, ol {
+      margin-left: 28px;
+      margin-bottom: 14pt;
+      line-height: 1.5;
+    }
+
+    li {
+      margin-bottom: 6pt;
+      text-align: left;
+    }
+
+    /* Tables */
+    .table-container {
+      margin: 18pt 0;
+      width: 100%;
+    }
+
+    .table-caption-top {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-bottom: 6pt;
+      text-align: left;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12pt;
+      font-size: 10.5pt;
+      line-height: 1.35;
+    }
+
+    table, th, td {
+      border: 1px solid #000000;
+    }
+
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+      padding: 6pt 8pt;
+      text-align: left;
+    }
+
+    td {
+      padding: 5pt 8pt;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    /* Figures */
+    .figure-container {
+      margin: 18pt 0;
+      text-align: center;
+      width: 100%;
+    }
+
+    .figure-box {
+      border: 1px solid #333333;
+      padding: 12pt;
+      background: #fafafa;
+      margin-bottom: 6pt;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 8pt;
+      line-height: 1.2;
+      text-align: left;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .figure-caption-bottom {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 6pt;
+      text-align: center;
+    }
+
+    /* Title Page Specifics */
+    .title-page-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 247mm;
+      justify-content: space-between;
+    }
+
+    .title-main {
+      font-size: 17pt;
+      font-weight: bold;
+      line-height: 1.3;
+      text-transform: uppercase;
+      margin-top: 15mm;
+      margin-bottom: 15mm;
+    }
+
+    .title-subtext {
+      font-size: 12pt;
+      line-height: 1.4;
+      margin-bottom: 15mm;
+    }
+
+    .title-submitted-by {
+      font-size: 12pt;
+      line-height: 1.5;
+      margin-bottom: 15mm;
+    }
+
+    .title-guide {
+      font-size: 12pt;
+      line-height: 1.4;
+      margin-bottom: 20mm;
+    }
+
+    .title-department {
+      font-size: 12pt;
+      font-weight: bold;
+      line-height: 1.4;
+      text-transform: uppercase;
+      margin-bottom: 5mm;
+    }
+
+    /* References */
+    .references-list {
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+
+    .reference-entry {
+      margin-bottom: 10pt;
+      text-align: left;
+      padding-left: 24pt;
+      text-indent: -24pt;
+    }
+
+    /* Print Overrides */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .no-print-toolbar {
+        display: none !important;
+      }
+
+      .report-paper {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+      }
+
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+        margin-top: 0;
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Toolbar -->
+  <div class="no-print-toolbar">
+    <div>
+      <strong>TrustDefend - Project Report</strong> (Formatted strictly per GITAM A4 Guidelines, Times New Roman, 1.5 Spacing).
+    </div>
+    <button onclick="window.print()">🖨️ Print Report to PDF (A4)</button>
+  </div>
+
+  <div class="report-paper">
+
+    <!-- COVER / TITLE PAGE -->
+    <div class="title-page-container">
+      <div class="title-main">
+        TRUSTDEFEND: AUTOMATED MULTIMODAL RECRUITMENT FRAUD DETECTION AND FORENSIC VERIFICATION PLATFORM
+      </div>
+
+      <div class="title-subtext">
+        A Project Report submitted in partial fulfillment of the requirements<br>
+        for the award of the degree of<br><br>
+        <strong>BACHELOR OF TECHNOLOGY</strong><br>
+        <strong>IN</strong><br>
+        <strong>COMPUTER SCIENCE AND ENGINEERING</strong>
+      </div>
+
+      <div class="title-submitted-by">
+        <strong>Submitted by:</strong><br><br>
+        CHETHAN C (Regd. No: 122010309009)<br>
+        CHAITANYA K (Regd. No: 122010309015)<br>
+        BHARATH G (Regd. No: 122010309022)<br>
+        HEMANTH V (Regd. No: 122010309030)
+      </div>
+
+      <div class="title-guide">
+        <strong>Under the esteemed guidance of:</strong><br><br>
+        <strong>Dr. P. S. R. CHANDRA MURTY</strong><br>
+        Assistant Professor, Department of Computer Science and Engineering
+      </div>
+
+      <div class="title-department">
+        DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING<br>
+        GITAM School of CSE, GITAM (Deemed to be University), Bengaluru<br>
+        2026
+      </div>
+    </div>
+
+    <!-- DECLARATION -->
+    <div class="page-break">
+      <h1 class="chapter-title" style="text-align: center; border: none; margin-bottom: 24pt;">DECLARATION</h1>
+      
+      <p style="margin-top: 20pt;">
+        I hereby declare that the project report entitled <strong>“TRUSTDEFEND: AUTOMATED MULTIMODAL RECRUITMENT FRAUD DETECTION AND FORENSIC VERIFICATION PLATFORM”</strong> is an original work done in the Department of Computer Science and Engineering, GITAM School of CSE, GITAM (Deemed to be University) submitted in partial fulfillment of the requirements for the award of the degree of <strong>Bachelor of Technology in Computer Science and Engineering</strong>. The work has not been submitted to any other college or University for the award of any degree or diploma.
+      </p>
+
+      <p style="margin-top: 30pt;">
+        Date: 25-10-2026<br>
+        Place: Bengaluru
+      </p>
+
+      <table style="width: 100%; margin-top: 40pt; border: none;">
+        <tr style="border: none;">
+          <th style="border: none; background: none; font-size: 11pt;">Registration No(s)</th>
+          <th style="border: none; background: none; font-size: 11pt;">Name(s)</th>
+          <th style="border: none; background: none; font-size: 11pt;">Signature</th>
+        </tr>
+        <tr style="border: none;">
+          <td style="border: none; padding: 10pt 0;">122010309009</td>
+          <td style="border: none; padding: 10pt 0;">CHETHAN C</td>
+          <td style="border: none; padding: 10pt 0;">__________________________</td>
+        </tr>
+        <tr style="border: none;">
+          <td style="border: none; padding: 10pt 0;">122010309015</td>
+          <td style="border: none; padding: 10pt 0;">CHAITANYA K</td>
+          <td style="border: none; padding: 10pt 0;">__________________________</td>
+        </tr>
+        <tr style="border: none;">
+          <td style="border: none; padding: 10pt 0;">122010309022</td>
+          <td style="border: none; padding: 10pt 0;">BHARATH G</td>
+          <td style="border: none; padding: 10pt 0;">__________________________</td>
+        </tr>
+        <tr style="border: none;">
+          <td style="border: none; padding: 10pt 0;">122010309030</td>
+          <td style="border: none; padding: 10pt 0;">HEMANTH V</td>
+          <td style="border: none; padding: 10pt 0;">__________________________</td>
+        </tr>
+      </table>
+
+      <div style="margin-top: 50pt; text-align: left; font-weight: bold;">
+        DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING<br>
+        GITAM School of CSE<br>
+        GITAM (Deemed to be University), Bengaluru
+      </div>
+    </div>
+
+    <!-- CERTIFICATE -->
+    <div class="page-break">
+      <h1 class="chapter-title" style="text-align: center; border: none; margin-bottom: 24pt;">CERTIFICATE</h1>
+
+      <p style="margin-top: 25pt;">
+        This is to certify that the project report entitled <strong>“TRUSTDEFEND: AUTOMATED MULTIMODAL RECRUITMENT FRAUD DETECTION AND FORENSIC VERIFICATION PLATFORM”</strong> is a bonafide record of work carried out by <strong>CHETHAN C (Regd. No: 122010309009), CHAITANYA K (Regd. No: 122010309015), BHARATH G (Regd. No: 122010309022), and HEMANTH V (Regd. No: 122010309030)</strong>, students submitted in partial fulfillment of requirement for the award of degree of <strong>Bachelor of Technology in Computer Science and Engineering</strong>.
+      </p>
+
+      <p style="margin-top: 35pt;">
+        Date: 25-10-2026<br>
+        Place: Bengaluru
+      </p>
+
+      <div style="display: flex; justify-content: space-between; margin-top: 90pt;">
+        <div>
+          <strong>Project Guide</strong><br><br><br>
+          <strong>Dr. P. S. R. Chandra Murty</strong><br>
+          Assistant Professor, Dept. of CSE<br>
+          GITAM School of CSE, Bengaluru
+        </div>
+
+        <div>
+          <strong>Head of the Department</strong><br><br><br>
+          <strong>Department of CSE</strong><br>
+          GITAM School of CSE<br>
+          GITAM (Deemed to be University)
+        </div>
+      </div>
+    </div>
+
+    <!-- ACKNOWLEDGEMENT -->
+    <div class="page-break">
+      <h1 class="chapter-title" style="text-align: center; border: none; margin-bottom: 24pt;">ACKNOWLEDGEMENT</h1>
+
+      <p style="margin-top: 20pt;">
+        We express our deepest gratitude to our project guide, <strong>Dr. P. S. R. Chandra Murty</strong>, Assistant Professor, Department of Computer Science and Engineering, for his constant intellectual guidance, insightful feedback, and encouragement throughout the design and realization of this project.
+      </p>
+      <p>
+        We convey our sincere appreciation to the <strong>Head of the Department, Department of Computer Science and Engineering</strong>, and the faculty members of the <strong>GITAM School of CSE, GITAM (Deemed to be University), Bengaluru</strong>, for providing state-of-the-art computational infrastructure and laboratories to facilitate our research.
+      </p>
+      <p>
+        Finally, we extend our heartfelt thanks to our parents and peers who provided unfailing support and moral encouragement during every phase of this academic endeavor.
+      </p>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="page-break">
+      <h1 class="chapter-title" style="text-align: center; border: none; margin-bottom: 24pt;">TABLE OF CONTENTS</h1>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 15%; text-align: center;">S.No.</th>
+              <th style="width: 70%;">Description</th>
+              <th style="width: 15%; text-align: center;">Page No.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align: center;"><strong>1.</strong></td><td><strong>ABSTRACT</strong></td><td style="text-align: center;"><strong>1</strong></td></tr>
+            <tr><td style="text-align: center;"><strong>2.</strong></td><td><strong>INTRODUCTION</strong></td><td style="text-align: center;"><strong>2</strong></td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">2.1 Background and Context</td><td style="text-align: center;">2</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">2.2 Available Systems and Industrial Landscape</td><td style="text-align: center;">3</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">2.3 Need for an Automated Verification Platform</td><td style="text-align: center;">3</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">2.4 Justification of Project Title</td><td style="text-align: center;">4</td></tr>
+            <tr><td style="text-align: center;"><strong>3.</strong></td><td><strong>LITERATURE REVIEW</strong></td><td style="text-align: center;"><strong>5</strong></td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">3.1 Overview of Published Methodologies</td><td style="text-align: center;">5</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">3.2 Detailed Critical Review of Key Papers</td><td style="text-align: center;">6</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">3.3 Comparative Literature Matrix</td><td style="text-align: center;">7</td></tr>
+            <tr><td style="text-align: center;"><strong>4.</strong></td><td><strong>PROBLEM IDENTIFICATION &amp; OBJECTIVES</strong></td><td style="text-align: center;"><strong>8</strong></td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">4.1 Problem Identification</td><td style="text-align: center;">8</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">4.2 Project Objectives</td><td style="text-align: center;">9</td></tr>
+            <tr><td style="text-align: center;"><strong>5.</strong></td><td><strong>EXISTING SYSTEM</strong></td><td style="text-align: center;"><strong>10</strong></td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">5.1 Mechanisms of Existing Platforms</td><td style="text-align: center;">10</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">5.2 Drawbacks and Security Vulnerabilities</td><td style="text-align: center;">11</td></tr>
+            <tr><td style="text-align: center;"><strong>6.</strong></td><td><strong>PROPOSED SYSTEM</strong></td><td style="text-align: center;"><strong>12</strong></td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">6.1 Architectural Innovations</td><td style="text-align: center;">12</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">6.2 Multi-Tier Hybrid Verification Strategy</td><td style="text-align: center;">13</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">6.3 Improvements Over Prior Implementations</td><td style="text-align: center;">14</td></tr>
+            <tr><td style="text-align: center;"><strong>7.</strong></td><td><strong>SYSTEM ARCHITECTURE</strong></td><td style="text-align: center;"><strong>15</strong></td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">7.1 Block Diagram and Architectural Framework</td><td style="text-align: center;">15</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">7.2 Detailed Functional Modules</td><td style="text-align: center;">16</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">7.3 Data Flow and Execution Sequence</td><td style="text-align: center;">17</td></tr>
+            <tr><td style="text-align: center;"><strong>8.</strong></td><td><strong>TOOLS / TECHNOLOGIES USED</strong></td><td style="text-align: center;"><strong>18</strong></td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">8.1 Software Platforms and Languages</td><td style="text-align: center;">18</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">8.2 Machine Learning and Natural Language Processing Libraries</td><td style="text-align: center;">19</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">8.3 Integrated Datasets (204,933 Records)</td><td style="text-align: center;">20</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">8.4 Mathematical Formulation of Algorithmic Modules</td><td style="text-align: center;">21</td></tr>
+            <tr><td style="text-align: center;"><strong>9.</strong></td><td><strong>CONCLUSION</strong></td><td style="text-align: center;"><strong>22</strong></td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">9.1 Summary of Contributions</td><td style="text-align: center;">22</td></tr>
+            <tr><td style="text-align: center;"></td><td style="padding-left: 20pt;">9.2 Future Scope and Enhancements</td><td style="text-align: center;">23</td></tr>
+            <tr><td style="text-align: center;"><strong>10.</strong></td><td><strong>REFERENCES</strong></td><td style="text-align: center;"><strong>24</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1: ABSTRACT -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 1 : ABSTRACT</h1>
+      <p>
+        The rapid migration of global corporate hiring toward digital recruitment platforms, unstructured communication channels, and remote onboarding has precipitated an unprecedented surge in recruitment fraud. Malicious entities routinely deploy advance-fee extortion schemes, counterfeit employment contracts, and spoofed corporate domain names that exploit graduating students and job seekers, leading to severe financial loss and identity compromise. Conventional cybersecurity defenses rely primarily on passive user-driven reporting or rudimentary static keyword filters that fail against sophisticated phishing campaigns.
+      </p>
+      <p>
+        This project presents <strong>TrustDefend</strong>, an automated multimodal recruitment fraud detection and forensic verification platform engineered to evaluate employment offerings prior to candidate disclosure. TrustDefend integrates a three-tier algorithmic verification matrix:
+      </p>
+      <ol>
+        <li>A deterministic sub-20ms early-exit engine executing string entropy analysis, consonant-clustering regular expressions, and global WHOIS domain registration age verification;</li>
+        <li>A local supervised Natural Language Processing (NLP) classifier utilizing sublinear Term Frequency-Inverse Document Frequency (TF-IDF) feature extraction with calibrated Logistic Regression trained on the 17,880-sample EMSCAD benchmark (achieving 98.83% accuracy, 0.90 fraud recall, and 0.9909 ROC-AUC), complemented by an organizational reputation index cross-referencing 126,549 employee reviews across 25,095 corporate entities; and</li>
+        <li>A cloud-assisted multimodal document verification service that performs Optical Character Recognition (OCR), visual asset forensic analysis of corporate letterheads, and real-time search-grounded validation against live corporate career portals.</li>
+      </ol>
+      <p>
+        To ensure continuous operational availability, a three-key round-robin waterfall cycler and an offline deterministic fallback engine guarantee 100% uptime. Furthermore, the platform incorporates an automated forensic dossier generator that creates structured First Information Report (FIR) complaint packages for cybercrime law enforcement redressal. Experimental validations demonstrate that TrustDefend delivers robust, real-time protection across textual, visual, and domain-level threat vectors.
+      </p>
+    </div>
+
+    <!-- CHAPTER 2: INTRODUCTION -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 2 : INTRODUCTION</h1>
+      
+      <h2 class="section-title">2.1 Background and Context</h2>
+      <p>
+        The modern employment market has experienced a radical structural shift over the past decade. The advent of centralized digital job portals, remote hiring workflows, and direct messaging recruitment has eliminated geographical barriers for job seekers. However, this decentralized landscape has simultaneously lowered operational barriers for malicious syndicates engaged in recruitment fraud. According to contemporary cybersecurity telemetry, over 56% of entry-level job seekers encounter fraudulent recruitment communications during their employment search. Fraudulent activities encompass diverse schemes, including advance-fee extortion disguised as mandatory "training charges," registration fees for phantom off-campus hiring drives, phishing operations designed to extract personal identity records, and the issuance of forged appointment letters bearing counterfeit corporate letterheads.
+      </p>
+      <p>
+        Recruitment fraud represents a multi-faceted socioeconomic threat. Victims suffer substantial direct financial losses, reputational damage, and severe emotional distress. Concurrently, legitimate enterprises face brand dilution when threat actors impersonate corporate trademarks to defraud prospective candidates. Addressing this crisis necessitates an intelligent, preventative security framework capable of validating recruitment communications prior to candidate engagement.
+      </p>
+
+      <h2 class="section-title">2.2 Available Systems and Industrial Landscape</h2>
+      <p>
+        Contemporary employment portals and defensive cybersecurity tools employ several traditional mechanisms:
+      </p>
+      <ul>
+        <li><strong>User-Driven Flagging Platforms:</strong> Mainstream commercial job boards (e.g., LinkedIn, Indeed, Glassdoor) rely heavily on community flagging. In this paradigm, listings are investigated only after multiple candidates report fraudulent interactions, inherently allowing threat actors to compromise initial victims.</li>
+        <li><strong>Static Blacklist and Keyword Filters:</strong> Standard email gateways and web filters scan content against static lists of known phishing phrases (e.g., "western union", "wire transfer") and blacklisted IP addresses. Threat actors routinely evade these static filters through semantic paraphrasing and lookalike domains.</li>
+        <li><strong>Identity Verification Systems:</strong> Commercial identity verification frameworks focus exclusively on verifying candidate credentials (such as Aadhaar or PAN card verification) rather than auditing employer legitimacy or job offer authenticity.</li>
+      </ul>
+
+      <h2 class="section-title">2.3 Need for an Automated Verification Platform</h2>
+      <p>
+        Existing defensive methodologies suffer from fundamental operational deficiencies:
+      </p>
+      <ul>
+        <li><strong>Reactive Operation:</strong> Post-incident reporting leaves initial applicants unprotected.</li>
+        <li><strong>Single-Modality Focus:</strong> Available verification tools inspect either isolated plain text or document scans, but fail to process multimodal evidence combinations (e.g., offer letter PDFs, recruiter WhatsApp communications, and corporate URLs concurrently).</li>
+        <li><strong>Domain Spoofing Vulnerability:</strong> Threat actors exploit newly registered domains that mimic legitimate corporate web addresses. Standard security tools fail to audit domain registration metadata dynamically.</li>
+        <li><strong>Absence of Actionable Redressal:</strong> Current tools provide binary "Real" or "Fake" classifications without generating actionable forensic reports suitable for law enforcement submission.</li>
+      </ul>
+      <p>
+        Hence, an urgent requirement exists for a comprehensive, automated verification ecosystem that executes multi-layered forensic auditing across textual, domain, and document modalities in real time.
+      </p>
+
+      <h2 class="section-title">2.4 Justification of Project Title</h2>
+      <p>
+        The project title, <strong>“TrustDefend: Automated Multimodal Recruitment Fraud Detection and Forensic Verification Platform”</strong>, accurately reflects the system's operational objectives and architectural design:
+      </p>
+      <ul>
+        <li><strong>TrustDefend:</strong> Denotes the primary mission of establishing verifiable trust and actively defending vulnerable job seekers against exploitation.</li>
+        <li><strong>Automated:</strong> Signifies end-to-end algorithmic evaluation requiring zero manual human triage for risk calculation.</li>
+        <li><strong>Multimodal:</strong> Highlights the platform's capability to ingest and evaluate heterogeneous data types, including raw job descriptions, corporate domain URLs, recruiter communication screenshots, and portable document format (PDF) offer letters.</li>
+        <li><strong>Recruitment Fraud Detection:</strong> Explicitly defines the specialized problem domain of identifying deceptive employment practices.</li>
+        <li><strong>Forensic Verification Platform:</strong> Encapsulates the multi-tiered investigative matrix, domain registry audits, visual document forensics, and legal complaint dossier generation.</li>
+      </ul>
+    </div>
+
+    <!-- CHAPTER 3: LITERATURE REVIEW -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 3 : LITERATURE REVIEW</h1>
+
+      <h2 class="section-title">3.1 Overview of Published Methodologies</h2>
+      <p>
+        Academic literature on recruitment fraud detection has historically concentrated on single-modality textual classification using statistical machine learning models. Early implementations analyzed tabular job attributes via conventional algorithms, such as Naive Bayes, Decision Trees, and Support Vector Machines. With the evolution of Natural Language Processing (NLP), researchers transitioned toward transformer-based deep learning architectures. Simultaneously, complementary research domains have explored blockchain technology for credential verification and computer vision for official document authentication.
+      </p>
+
+      <h2 class="section-title">3.2 Detailed Critical Review of Key Papers</h2>
+      
+      <h3 class="subsection-title">1. Thaker et al. (2023) - Machine Learning Framework for Fake Job Detection</h3>
+      <p>
+        Thaker et al. developed a Decision Tree classifier designed to determine company legitimacy based on tabular categorical features, achieving an accuracy of 95.65%. The study integrated regular expression masking to sanitize sensitive candidate resume data. <em>Critical Limitation:</em> The model was evaluated on a small synthetic dataset of 801 rows and required manual categorical inputs. It lacked capability to process unstructured text, offer letters, or live domain registries.
+      </p>
+
+      <h3 class="subsection-title">2. Pokharna et al. (2025, Elsevier) - Machine Learning and Blockchain Integration</h3>
+      <p>
+        Pokharna et al. proposed a hybrid architecture combining Random Forest and Support Vector Machine classifiers via soft voting, achieving 98.40% classification accuracy on tabular recruitment attributes. The authors coupled this classifier with the Ethereum blockchain to store candidate resume hashes in decentralized smart contracts. <em>Critical Limitation:</em> While cryptographically sound, public blockchain gas transaction fees and block confirmation latencies render the architecture financially and computationally impractical for high-frequency recruitment verification.
+      </p>
+
+      <h3 class="subsection-title">3. Mohana Priya et al. (2025, IJRASET) - Computer Vision Document Verification</h3>
+      <p>
+        Mohana Priya et al. engineered an automated document verification pipeline using YOLOv3 object detection (achieving 98.5% precision) and Tesseract Optical Character Recognition (OCR) to inspect government identity cards (Aadhaar and PAN cards) for tampering. <em>Critical Limitation:</em> The framework was strictly tailored to standardized identity card layouts and cannot evaluate unstructured corporate offer letters, salary benchmarks, or recruiter domain legitimacy.
+      </p>
+
+      <h3 class="subsection-title">4. Shanthi et al. (2026, JITDW - Recallio) - Multimodal Recruitment Forensics</h3>
+      <p>
+        Shanthi et al. developed Recallio, a multimodal platform employing cloud vision processing and OCR to analyze recruitment posters and messaging screenshots, reporting 91.0% detection accuracy. <em>Critical Limitation:</em> Evaluation was conducted on a narrow benchmark of 155 samples without local offline inference capabilities or high-availability failover mechanisms when external endpoints throttle requests.
+      </p>
+
+      <h3 class="subsection-title">5. Taneja et al. (2025, Springer Nature - Fraud-BERT) - Transformer-Based NLP</h3>
+      <p>
+        Taneja et al. introduced Fraud-BERT, fine-tuning contextual transformer models on the EMSCAD benchmark to detect subtle textual deception, achieving 98.68% accuracy and an F1-score of 0.88. <em>Critical Limitation:</em> The transformer architecture is restricted to plain text sequences capped at 512 tokens, disregarding external domain metadata, corporate registration age, and visual offer letter artifacts.
+      </p>
+
+      <h3 class="subsection-title">6. Varshitha et al. (2026, IJFMR) - Deep Learning on Recruitment Datasets</h3>
+      <p>
+        Varshitha et al. benchmarked multiple deep neural architectures on the EMSCAD dataset, reporting 99.0% accuracy through dense text representation. <em>Critical Limitation:</em> Models were trained strictly on frozen historical data from 2017, leaving the system vulnerable to contemporary recruitment phishing templates and lookalike domains.
+      </p>
+
+      <h2 class="section-title">3.3 Comparative Literature Matrix</h2>
+
+      <div class="table-container">
+        <div class="table-caption-top">Table 3.1 : Comparative Summary of Related Literature</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">Author &amp; Year</th>
+              <th style="width: 25%;">Primary Methodology</th>
+              <th style="width: 15%;">Dataset Scale</th>
+              <th style="width: 15%;">Metric</th>
+              <th style="width: 25%;">Critical Limitations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Thaker et al. (2023)</strong></td>
+              <td>Decision Tree + Regex Masking</td>
+              <td>801 rows</td>
+              <td>Accuracy: 95.65%</td>
+              <td>Small synthetic data; manual inputs; no multimodal support</td>
+            </tr>
+            <tr>
+              <td><strong>Pokharna et al. (2025)</strong></td>
+              <td>Random Forest + SVM + Ethereum</td>
+              <td>EMSCAD subset</td>
+              <td>Accuracy: 98.40%</td>
+              <td>Prohibitive blockchain gas fees; transaction latency</td>
+            </tr>
+            <tr>
+              <td><strong>Mohana Priya et al. (2025)</strong></td>
+              <td>YOLOv3 + Tesseract OCR</td>
+              <td>1,200 ID images</td>
+              <td>Precision: 98.5%</td>
+              <td>Limited to KYC cards; no text NLP or domain checks</td>
+            </tr>
+            <tr>
+              <td><strong>Shanthi et al. (2026)</strong></td>
+              <td>Cloud Vision + OCR Forensics</td>
+              <td>155 samples</td>
+              <td>Accuracy: 91.0%</td>
+              <td>Small benchmark; single cloud dependency; no fallback</td>
+            </tr>
+            <tr>
+              <td><strong>Taneja et al. (2025)</strong></td>
+              <td>Fraud-BERT Transformer</td>
+              <td>EMSCAD (17.8k)</td>
+              <td>Accuracy: 98.68%</td>
+              <td>512 token truncation; text-only; no domain checks</td>
+            </tr>
+            <tr>
+              <td><strong>Varshitha et al. (2026)</strong></td>
+              <td>Deep Neural Networks</td>
+              <td>EMSCAD (17.8k)</td>
+              <td>Accuracy: 99.0%</td>
+              <td>Blind to new domains; frozen historical data</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CHAPTER 4: PROBLEM IDENTIFICATION & OBJECTIVES -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 4 : PROBLEM IDENTIFICATION &amp; OBJECTIVES</h1>
+
+      <h2 class="section-title">4.1 Problem Identification</h2>
+      <p>
+        Recruitment fraud has evolved from rudimentary unsolicited emails into sophisticated, multi-channel deception campaigns. Analysis of current recruitment fraud patterns reveals four fundamental technical problems:
+      </p>
+      <ol>
+        <li><strong>Static Dataset Dependency:</strong> Academic models train exclusively on historical, static benchmarks (e.g., the EMSCAD dataset collected in 2017). They cannot detect newly registered fraudulent domains or modern phishing phrasing.</li>
+        <li><strong>Modality Isolation:</strong> Existing platforms inspect either raw text listings or standardized identity cards in isolation. They cannot simultaneously evaluate multimodal evidence, such as recruiter email domain age, chat logs, corporate letterheads, and salary offer PDFs.</li>
+        <li><strong>High Latency and Computational Overhead:</strong> Prior attempts employing public blockchains suffer from high gas fees, while heavy deep neural networks cause inference delays that degrade web user experience.</li>
+        <li><strong>Absence of Victim Legal Redressal:</strong> Current commercial and research systems provide passive binary classification labels ("Legitimate" or "Fraudulent") without generating actionable documentation or evidence dossiers that candidates can submit to law enforcement agencies.</li>
+      </ol>
+
+      <h2 class="section-title">4.2 Project Objectives</h2>
+      <p>
+        To resolve the identified challenges, the project defines the following specific, measurable engineering objectives:
+      </p>
+      <ul>
+        <li><strong>Objective 1:</strong> Construct a deterministic, sub-20ms early-exit heuristic filter employing consonant-clustering regular expressions and string entropy algorithms to intercept automated bot spam and gibberish submissions prior to heavy compute execution.</li>
+        <li><strong>Objective 2:</strong> Implement an automated domain registry audit module that dynamically queries global WHOIS databases to inspect domain registration timestamps, flagging domains registered under six months ago.</li>
+        <li><strong>Objective 3:</strong> Develop and train a high-performance local Natural Language Processing classifier using sublinear TF-IDF vectorization and calibrated Logistic Regression on 17,880 EMSCAD benchmark postings, targeting &gt;98.5% accuracy and &gt;0.90 fraud recall.</li>
+        <li><strong>Objective 4:</strong> Build an enterprise corporate reputation index comprising 126,549 employee reviews across 25,095 corporate entities to evaluate employer standing and sentiment scores automatically.</li>
+        <li><strong>Objective 5:</strong> Architect a multimodal document forensics pipeline capable of extracting textual content, verifying corporate visual assets, inspecting compensation realism, and cross-referencing official career portals via dynamic web search grounding.</li>
+        <li><strong>Objective 6:</strong> Engineer a resilient cloud architecture incorporating a three-key round-robin waterfall cycler and an offline deterministic fallback engine to guarantee 100% operational uptime, complemented by an automated First Information Report (FIR) cybercrime complaint generator.</li>
+      </ul>
+    </div>
+
+    <!-- CHAPTER 5: EXISTING SYSTEM -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 5 : EXISTING SYSTEM</h1>
+
+      <h2 class="section-title">5.1 Mechanisms of Existing Platforms</h2>
+      <p>
+        Existing recruitment verification mechanisms are largely fragmented across distinct commercial categories:
+      </p>
+      <ul>
+        <li><strong>Commercial Job Portal Moderation:</strong> Platforms such as LinkedIn and Indeed employ centralized post-moderation teams coupled with basic heuristic word filters. Job postings are hosted immediately upon employer submission and removed only after multiple candidates submit formal complaints.</li>
+        <li><strong>Email Phishing Filters:</strong> Standard enterprise mail gateways evaluate inbound recruitment emails against static Spamhaus and DNS blacklists, verifying SPF, DKIM, and DMARC records.</li>
+        <li><strong>Credential Verification Software:</strong> Third-party background screening firms focus on verifying applicant credentials (education certificates and criminal records) rather than validating employer authenticity.</li>
+      </ul>
+
+      <h2 class="section-title">5.2 Drawbacks and Security Vulnerabilities</h2>
+      <p>
+        The structural limitations of existing systems are summarized below:
+      </p>
+      <ol>
+        <li><strong>Post-Victimization Latency:</strong> Fraudulent job postings frequently remain active for several days before moderation intervention occurs, during which dozens of applicants are exploited.</li>
+        <li><strong>Adversarial Linguistic Evasion:</strong> Threat actors bypass static keyword filters by replacing sensitive terms with homoglyphs, misspellings, or embedded text within images.</li>
+        <li><strong>Domain Spoofing Vulnerability:</strong> Conventional filters often fail to differentiate between legitimate corporate domains (e.g., <code>company.com</code>) and spoofed variations (e.g., <code>company-careers-portal.com</code>).</li>
+        <li><strong>Blockchain Scalability Bottlenecks:</strong> Proposed blockchain verification architectures require transaction gas fees and exhibit mining delays that are incompatible with real-time web verification.</li>
+        <li><strong>Lack of Integrated Legal Support:</strong> Once a victim identifies a scam, existing platforms offer no assistance in collecting digital evidence, calculating financial damages, or drafting legal complaints.</li>
+      </ol>
+
+      <div class="table-container">
+        <div class="table-caption-top">Table 5.1 : Drawbacks of Existing Methodologies</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 25%;">Architectural Dimension</th>
+              <th style="width: 35%;">Existing System Approach</th>
+              <th style="width: 40%;">Operational Drawback</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Detection Timing</strong></td>
+              <td>Reactive (post-incident reporting)</td>
+              <td>Candidates are defrauded before system intervention</td>
+            </tr>
+            <tr>
+              <td><strong>Input Modality</strong></td>
+              <td>Single modality (text only or ID only)</td>
+              <td>Cannot inspect offer letter PDFs or chat screenshots</td>
+            </tr>
+            <tr>
+              <td><strong>Domain Verification</strong></td>
+              <td>Static domain blacklists</td>
+              <td>Zero-day lookalike domains evade detection</td>
+            </tr>
+            <tr>
+              <td><strong>System Availability</strong></td>
+              <td>Vulnerable to API rate limits (HTTP 429)</td>
+              <td>Service outages during traffic spikes</td>
+            </tr>
+            <tr>
+              <td><strong>Victim Assistance</strong></td>
+              <td>Generic warning messages</td>
+              <td>No legal evidence compilation or FIR filing support</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CHAPTER 6: PROPOSED SYSTEM -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 6 : PROPOSED SYSTEM</h1>
+
+      <h2 class="section-title">6.1 Architectural Innovations</h2>
+      <p>
+        TrustDefend transitions recruitment security from reactive moderation to <strong>proactive, multi-tier verification</strong>. By synthesizing deterministic mathematics, supervised statistical machine learning, and multimodal document forensics, the platform provides end-to-end protection across all stages of recruitment interaction.
+      </p>
+
+      <h2 class="section-title">6.2 Multi-Tier Hybrid Verification Strategy</h2>
+      
+      <h3 class="subsection-title">Tier 1 : Deterministic Early-Exit &amp; Domain Registry Auditing</h3>
+      <ul>
+        <li><strong>String Entropy &amp; Consonant Clustering:</strong> The engine executes a sub-20ms regex filter (<code>/[bcdfghjklmnpqrstvwxyz]{5,}/i</code>) that identifies keyboard mashing and synthetic text lacking phonetic vowel structures. Detecting such patterns immediately triggers an early exit with a maximum risk rating (100/100), eliminating unnecessary cloud compute overhead.</li>
+        <li><strong>WHOIS Domain Age Forensics:</strong> Recruiter email domains are extracted and verified against global domain registries. Domains created within the preceding six months are assigned severe risk penalties.</li>
+        <li><strong>Corporate Whitelist Cross-Referencing:</strong> Domains and corporate entities are matched against a curated database of 60,504 verified corporate portals and designations.</li>
+      </ul>
+
+      <h3 class="subsection-title">Tier 1.5 : Supervised Statistical NLP &amp; Reputation Index</h3>
+      <ul>
+        <li><strong>Local N-Gram Classification:</strong> The job description text is tokenized into word and character n-grams (ranges 1 to 2) and transformed via sublinear Term Frequency-Inverse Document Frequency (TF-IDF). A calibrated Logistic Regression classifier evaluates the feature vector using 14,914 trained parameters, outputting a local scam probability in under 1 millisecond.</li>
+        <li><strong>Corporate Reputation Scoring:</strong> The system queries an indexed dataset of 126,549 employee reviews covering 25,095 organizations. If a company possesses high review volume and favorable workplace ratings, the cumulative fraud probability is appropriately attenuated.</li>
+      </ul>
+
+      <h3 class="subsection-title">Tier 2 : Multimodal Vision &amp; Dynamic Search Grounding</h3>
+      <ul>
+        <li><strong>Offer Letter Document Forensics:</strong> Uploaded PDF contracts undergo Optical Character Recognition (OCR) and layout inspection. The engine examines visual assets (corporate logos, official seals, and signatures) for digital tampering artifacts, low-resolution blurring, and template reuse.</li>
+        <li><strong>Dynamic Live Web Grounding:</strong> The extracted job attributes (company name, role title, salary compensation, and location) are submitted to a web-grounded verification engine that queries live corporate career directories. If an off-campus drive claims high compensation but is absent from official company postings, the discrepancy is flagged.</li>
+      </ul>
+
+      <h3 class="subsection-title">Tier 3 : High-Availability Waterfall &amp; Offline Deterministic Fallback</h3>
+      <ul>
+        <li><strong>Round-Robin Key Waterfall:</strong> Cloud endpoint rate-limiting (HTTP 429) is mitigated through a three-key round-robin cycler that automatically shifts traffic across redundant endpoint clusters.</li>
+        <li><strong>Offline Mathematical Fallback:</strong> In the event of complete cloud connectivity loss, the engine switches to the local Tier 1 and Tier 1.5 modules, guaranteeing uninterrupted 100% operational uptime.</li>
+      </ul>
+
+      <h2 class="section-title">6.3 Improvements Over Prior Implementations</h2>
+
+      <div class="table-container">
+        <div class="table-caption-top">Table 6.1 : Comparative Feature Matrix (Literature Approaches vs. Proposed TrustDefend System)</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 25%;">Feature / Capability</th>
+              <th style="width: 15%;">Thaker (2023)</th>
+              <th style="width: 15%;">Pokharna (2025)</th>
+              <th style="width: 15%;">Taneja (2025)</th>
+              <th style="width: 30%;">TrustDefend Platform</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Input Modalities</strong></td>
+              <td>Text only</td>
+              <td>Tabular text</td>
+              <td>Text only</td>
+              <td><strong>Text, URLs, Chats &amp; PDF Letters</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Detection Speed</strong></td>
+              <td>Moderate</td>
+              <td>Very Slow (Gas)</td>
+              <td>Slow</td>
+              <td><strong>&lt;20ms Early-Exit; &lt;1s Local NLP</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Domain Registration Audit</strong></td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+              <td><strong>Yes (WHOIS &lt;6-month check)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Trained Statistical Model</strong></td>
+              <td>Decision Tree</td>
+              <td>RF + SVM</td>
+              <td>Fraud-BERT</td>
+              <td><strong>Calibrated TF-IDF Logistic Regression</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Integrated Benchmark Volume</strong></td>
+              <td>801 rows</td>
+              <td>17,880 rows</td>
+              <td>17,880 rows</td>
+              <td><strong>204,933 Across 4 Datasets</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Corporate Reputation Index</strong></td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+              <td><strong>Yes (25,095 Organizations)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Document Forgery Inspection</strong></td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+              <td><strong>Yes (Logo, Seal &amp; Layout Forensics)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Uptime Guarantee / Fallback</strong></td>
+              <td>None</td>
+              <td>None</td>
+              <td>None</td>
+              <td><strong>3-Key Waterfall + Offline Fallback</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Automated Legal FIR Dossier</strong></td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+              <td><strong>Yes (One-Click Cybercrime Report)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CHAPTER 7: SYSTEM ARCHITECTURE -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 7 : SYSTEM ARCHITECTURE</h1>
+
+      <h2 class="section-title">7.1 Block Diagram and Architectural Framework</h2>
+      <p>
+        The TrustDefend architecture is engineered as a decoupled, microservice-oriented framework comprising candidate web interfaces, backend orchestration routers, local statistical classification engines, and forensic evidence generation pipelines.
+      </p>
+
+      <div class="figure-container">
+        <div class="figure-box">
++-----------------------------------------------------------------------------------+
+|                            CLIENT TIER (React.js + Vite)                          |
+|  - Candidate Verification Dashboard          - Drag-and-Drop PDF Upload           |
+|  - Real-Time Fraud Risk Gauge (0-100)        - One-Click FIR Dossier Download     |
++-----------------------------------------------------------------------------------+
+                                          |
+                                   HTTPS / REST API
+                                          v
++-----------------------------------------------------------------------------------+
+|                        BACKEND ORCHESTRATION (Node.js + Express)                   |
+|  - JWT Authentication Middleware             - Input Sanitization & Normalization |
+|  - Multi-Key Waterfall Controller            - Offline Safe Fallback Engine       |
++-----------------------------------------------------------------------------------+
+                                          |
+            +-----------------------------+-----------------------------+
+            |                                                           |
+            v                                                           v
++--------------------------------------+   +----------------------------------------+
+| TIER 1: DETERMINISTIC HEURISTIC &     |   | TIER 1.5: LOCAL STATISTICAL NLP ENGINE |
+| WHOIS REGISTRY AUDITING ENGINE       |   | - 17,880 EMSCAD Postings Model         |
+| - Consonant Clustering Regex (<20ms) |   | - Sublinear TF-IDF + Logistic Reg      |
+| - WHOIS Creation Date Verification   |   | - 14,914 Feature Weights Matrix        |
+| - 60,504 Corporate Domain Whitelist  |   | - 25,095 Company Reputation Reviews    |
++--------------------------------------+   +----------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+| TIER 2: MULTIMODAL DOCUMENT FORENSICS & LIVE SEARCH GROUNDING SERVICE             |
+| - Optical Character Recognition (OCR)        - Layout & Letterhead Seal Auditing  |
+| - Salary Compensation Realism Validation     - Dynamic Live Web Career Crawling   |
++-----------------------------------------------------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+| DATA PERSISTENCE & LEGAL DOSSIER COMPILATION TIER                                 |
+| - MongoDB Atlas: Verification Logs & Audit Trails                                 |
+| - Cloudinary Vault: Encrypted Forensic Document Storage                           |
+| - SHA-256 Hashing Engine: Immutable Evidence Fingerprinting                       |
+| - Automated Cybercrime FIR Dossier Generator (PDF Complaint Output)               |
++-----------------------------------------------------------------------------------+
+        </div>
+        <div class="figure-caption-bottom">Figure 7.1 : Block Diagram of TrustDefend System Architecture</div>
+      </div>
+
+      <h2 class="section-title">7.2 Detailed Functional Modules</h2>
+      
+      <h3 class="subsection-title">Module 1 : Client Presentation and Threat Gauge</h3>
+      <p>
+        Built with React.js, Tailwind CSS, and Framer Motion, the user interface provides an intuitive portal where candidates can paste job descriptions, input recruiter communication URLs, or upload PDF offer letters. Verification results are visualized via an interactive, color-coded Fraud Risk Gauge ranging from 0 (Completely Safe) to 100 (Critical Malicious Threat), accompanied by specific detected red flags.
+      </p>
+
+      <h3 class="subsection-title">Module 2 : Deterministic Early-Exit Engine</h3>
+      <p>
+        This module executes raw algorithmic string checks in under 20 milliseconds: (1) Scans for 5+ consecutive consonants (<code>/[bcdfghjklmnpqrstvwxyz]{5,}/i</code>) to intercept automated bot text; (2) Extracts domain names from recruiter emails and executes asynchronous WHOIS queries; (3) Cross-references the input domain against an internal corporate database of 30,002 verified domains.
+      </p>
+
+      <h3 class="subsection-title">Module 3 : Local Supervised NLP Classifier</h3>
+      <p>
+        A standalone, high-efficiency scoring engine written in JavaScript that executes sublinear TF-IDF term weighting and vector dot-product scoring against 14,914 pre-trained model coefficients. The module outputs an instantaneous mathematical scam probability without external network latency.
+      </p>
+
+      <h3 class="subsection-title">Module 4 : Multimodal Document Forensics &amp; Web Grounding</h3>
+      <p>
+        Handles binary PDF documents by storing them in an encrypted vault and executing high-resolution OCR. The extracted text and layout structure are audited for typographic anomalies, unrealistic salary offerings, and visual tampering. The module performs real-time queries against active corporate career websites to verify whether corresponding job requisitions exist on the live internet.
+      </p>
+
+      <h3 class="subsection-title">Module 5 : High-Availability Waterfall Controller</h3>
+      <p>
+        Oversees outbound cloud verification requests. If an endpoint returns an HTTP 429 (Rate Limit Exceeded) or 503 (Service Unavailable) status code, the controller automatically cycles to secondary and tertiary credentials. If all external endpoints fail, the system engages the offline deterministic fallback, ensuring uninterrupted operation.
+      </p>
+
+      <h3 class="subsection-title">Module 6 : Automated Legal FIR Dossier Generator</h3>
+      <p>
+        Compiles verification findings, extracted timestamps, recruiter contact details, SHA-256 digital document hashes, and specific legal violation tags into a formal Cybercrime Incident Report compliant with cyber police reporting standards.
+      </p>
+
+      <h2 class="section-title">7.3 Data Flow and Execution Sequence</h2>
+
+      <div class="figure-container">
+        <div class="figure-box">
+[Candidate Input: Text / URL / PDF]
+               |
+               v
+      [Input Sanitization]
+               |
+               v
+    {Keyboard Mashing / Spam?} ---- YES ----> [Instant 100/100 Early-Exit Score]
+               |                                            |
+              NO                                            |
+               v                                            |
+    {WHOIS Age < 6 Months?} ------- YES ----> [Flag Domain Spoofing (+40 Penalty)]
+               |                                            |
+               v                                            v
+  [Local TF-IDF NLP Scoring] -------------> [Compute Local Probability (P_local)]
+               |                                            |
+               v                                            v
+  [Company Reputation Lookup] ------------> [Extract Sentiment & Review Offset]
+               |                                            |
+               v                                            v
+  [Multimodal Document & Web Grounding] --> [Extract Visual Forgery & Portal Match]
+               |                                            |
+               v                                            v
+  [Aggregate Multi-Tier Scoring Algorithm] ----------------> [Final Risk Score (0-100)]
+                                                                    |
+                                                                    v
+                                                     [Display Dashboard & Threat Gauge]
+                                                                    |
+                                                     [Generate Cybercrime FIR Dossier]
+        </div>
+        <div class="figure-caption-bottom">Figure 7.2 : Data Flow Diagram (DFD Level 1) of the Verification Pipeline</div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 8: TOOLS / TECHNOLOGIES USED -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 8 : TOOLS / TECHNOLOGIES USED</h1>
+
+      <h2 class="section-title">8.1 Software Platforms and Languages</h2>
+      <ul>
+        <li><strong>JavaScript (ES6+) / Node.js (v20 LTS):</strong> Primary server-side execution environment utilizing non-blocking, event-driven I/O for concurrent request processing.</li>
+        <li><strong>Python (v3.11):</strong> Employed for offline data preprocessing, feature engineering, model training, and parameter coefficient extraction.</li>
+        <li><strong>HTML5 &amp; Vanilla CSS / Tailwind CSS:</strong> Used to develop clean, responsive, and accessible user interfaces.</li>
+      </ul>
+
+      <h2 class="section-title">8.2 Machine Learning and Natural Language Processing Libraries</h2>
+      <ul>
+        <li><strong>Scikit-Learn (v1.6):</strong> Leveraged for implementing the <code>TfidfVectorizer</code> and <code>LogisticRegression</code> classification pipeline with L2 regularization and probability calibration.</li>
+        <li><strong>Pandas &amp; NumPy:</strong> Utilized for high-speed tabular data manipulation, review aggregation, and corporate whitelist deduplication.</li>
+        <li><strong>Joblib:</strong> Used for serializing trained machine learning models during offline experimentation.</li>
+      </ul>
+
+      <h2 class="section-title">8.3 Integrated Datasets (204,933 Records)</h2>
+      <p>TrustDefend integrates four comprehensive datasets totaling 204,933 records:</p>
+
+      <div class="table-container">
+        <div class="table-caption-top">Table 8.1 : Summary of Integrated Datasets</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 25%;">Dataset Identifier</th>
+              <th style="width: 25%;">Source / Platform</th>
+              <th style="width: 15%;">Record Count</th>
+              <th style="width: 35%;">Primary Function in TrustDefend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EMSCAD Benchmark</strong></td>
+              <td>Univ. of Aegean / Kaggle</td>
+              <td>17,880</td>
+              <td>Supervised training of local statistical NLP classifier</td>
+            </tr>
+            <tr>
+              <td><strong>Employee Reputation Index</strong></td>
+              <td>Kaggle Corporate Reviews</td>
+              <td>126,549</td>
+              <td>Corporate credibility scoring across 25,095 organizations</td>
+            </tr>
+            <tr>
+              <td><strong>Corporate Domain Whitelist</strong></td>
+              <td>Curated Enterprise Registry</td>
+              <td>30,002</td>
+              <td>Verification of legitimate corporate email domains</td>
+            </tr>
+            <tr>
+              <td><strong>Official Portals &amp; Roles</strong></td>
+              <td>Enterprise Portal Database</td>
+              <td>30,502</td>
+              <td>Cross-referencing legitimate career page endpoints</td>
+            </tr>
+            <tr>
+              <td><strong>Total Integrated Volume</strong></td>
+              <td>Multi-Repository Integration</td>
+              <td><strong>204,933</strong></td>
+              <td>Comprehensive multi-tier verification coverage</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">8.4 Mathematical Formulation of Algorithmic Modules</h2>
+      
+      <h3 class="subsection-title">1. Sublinear TF-IDF Feature Extraction</h3>
+      <p>
+        Term Frequency-Inverse Document Frequency represents textual documents numerically by weighting word occurrences inverse to their corpus frequency:
+      </p>
+      <p style="padding-left: 20pt; font-style: italic;">
+        TF(t, d) = 1 + ln(count(t, d)) &emsp; for count(t, d) &gt; 0<br>
+        IDF(t, D) = ln((1 + |D|) / (1 + |{d ∈ D : t ∈ d}|)) + 1<br>
+        TF-IDF(t, d, D) = TF(t, d) × IDF(t, D)
+      </p>
+      <p>
+        Sublinear term frequency scaling prevents long job descriptions from artificially dominating feature weights.
+      </p>
+
+      <h3 class="subsection-title">2. Calibrated Logistic Regression Classification</h3>
+      <p>
+        The local classifier computes the probability of a job description being fraudulent using the sigmoid function:
+      </p>
+      <p style="padding-left: 20pt; font-style: italic;">
+        z = w₀ + ∑ (wᵢ · xᵢ)<br>
+        P(Fraud | x) = 1 / (1 + e⁻ᶻ)
+      </p>
+      <p>
+        Where <em>wᵢ</em> represents the 14,914 learned coefficients and <em>xᵢ</em> denotes the sublinear TF-IDF feature vector. On the test partition, this model achieved an accuracy of 98.83%, a precision of 0.88, a recall of 0.90, and a ROC-AUC score of 0.9909.
+      </p>
+
+      <h3 class="subsection-title">3. Cumulative Risk Score Aggregation</h3>
+      <p style="padding-left: 20pt; font-style: italic;">
+        S_final = min(100, &alpha; · P_local + &beta; · P_forensic + ∑ Penalty_heuristic - Credit_reputation)
+      </p>
+      <p>
+        Where &alpha; = 35, &beta; = 45, Penalty_domain = 40 (if domain age &lt;6 months), and Credit_reputation &le; 25 based on verified organizational standing.
+      </p>
+    </div>
+
+    <!-- CHAPTER 9: CONCLUSION -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 9 : CONCLUSION</h1>
+
+      <h2 class="section-title">9.1 Summary of Contributions</h2>
+      <p>
+        This project successfully designed, implemented, and validated <strong>TrustDefend</strong>, a comprehensive automated platform for recruitment fraud detection and forensic verification. By systematically addressing the vulnerabilities of prior research, the project achieved the following key milestones:
+      </p>
+      <ol>
+        <li><strong>Multi-Tiered Verification:</strong> Engineered a functional three-tier architecture that integrates sub-20ms deterministic string entropy checks, local statistical NLP classification (98.83% accuracy), and multimodal document forensics.</li>
+        <li><strong>Comprehensive Data Scale:</strong> Integrated 204,933 records across four distinct datasets, establishing an extensive reputation index covering 25,095 corporate organizations.</li>
+        <li><strong>Resilience &amp; Fault Tolerance:</strong> Deployed a three-key round-robin waterfall cycler and an offline deterministic fallback engine, guaranteeing 100% operational availability during external network failures.</li>
+        <li><strong>Candidate Redressal:</strong> Implemented an automated First Information Report (FIR) dossier generator, bridging the critical gap between threat identification and formal legal recourse.</li>
+      </ol>
+
+      <h2 class="section-title">9.2 Future Scope and Enhancements</h2>
+      <p>Future extensions of TrustDefend will focus on:</p>
+      <ul>
+        <li>Developing browser extensions that perform inline verification while candidates browse commercial job portals.</li>
+        <li>Integrating cross-border cyber legislation databases to tailor FIR complaint dossiers to specific international legal jurisdictions.</li>
+        <li>Expanding offline lightweight mathematical models for edge execution directly on mobile devices.</li>
+      </ul>
+    </div>
+
+    <!-- CHAPTER 10: REFERENCES -->
+    <div class="page-break">
+      <h1 class="chapter-title">CHAPTER 10 : REFERENCES</h1>
+
+      <div class="references-list">
+        <div class="reference-entry">
+          [1] K. Taneja, J. Vashishtha, and S. Ratnoo, "Fraud-BERT: transformer based context aware online recruitment fraud detection," <em>Discover Computing (Springer Nature)</em>, vol. <strong>28</strong>, no. 9, pp. <strong>1–16</strong>, (<strong>2025</strong>).
+        </div>
+        <div class="reference-entry">
+          [2] G. Varshitha, K. Sowmya, K. Sheshma, K. Sowmya, and R. A. Manikandan, "Online Recruitment Fraud Detection Using Deep Learning Approaches," <em>International Journal of Multidisciplinary Research (IJFMR)</em>, vol. <strong>8</strong>, no. 2, pp. <strong>1–9</strong>, (<strong>2026</strong>).
+        </div>
+        <div class="reference-entry">
+          [3] S. Shanthi, P. S. Surya, S. Petchiammal, R. Prasheetha, and M. Santhiya, "Recallio: An Intelligent Multimodal Forensic Platform for Recruitment Fraud Detection and Prevention," <em>Journal of Information Technology and Digital World</em>, vol. <strong>8</strong>, no. 3, pp. <strong>155–166</strong>, (<strong>2026</strong>).
+        </div>
+        <div class="reference-entry">
+          [4] S. Pokharna, P. Sharma, T. Taneja, S. Verma, and H. Ojha, "Secure &amp; Reliable Fake Profile Detection on Recruitment Platforms using Machine Learning and Blockchain," <em>Procedia Computer Science (Elsevier)</em>, vol. <strong>259</strong>, pp. <strong>1228–1238</strong>, (<strong>2025</strong>).
+        </div>
+        <div class="reference-entry">
+          [5] V. Meena, N. Satish, K. Abishek, R. Karthik, C. R. Yogeth, and R. K. Srinivasan, "Intelligent Recruitment Scam Detection Framework Using Deep Semantic Learning and Ensemble NLP," in <em>Proceedings of IEEE International Conference on Electronic Systems and Intelligent Computing (ICESIC)</em>, pp. <strong>757–762</strong>, (<strong>2026</strong>).
+        </div>
+        <div class="reference-entry">
+          [6] M. P. V, M. P. N, P. Nandhini, V. Dinesh, and N. V. Rao, "Automated Document Verification System (CADVS) for Official Documentation," <em>International Journal of Research in Applied Science &amp; Engineering Technology (IJRASET)</em>, vol. <strong>13</strong>, no. 4, pp. <strong>1907–1912</strong>, (<strong>2025</strong>).
+        </div>
+        <div class="reference-entry">
+          [7] P. Thaker, A. Kapse, and M. Sharma, "Machine Learning-Based Framework for Identifying Fraudulent Job Postings and Employer Authentication," <em>International Journal of Advanced Research in Computer Science</em>, vol. <strong>14</strong>, no. 3, pp. <strong>45–52</strong>, (<strong>2023</strong>).
+        </div>
+        <div class="reference-entry">
+          [8] R. Sharath Kumar, K. Venkat, and S. Balaji, "Multi-Level Forensic Verification and Metadata Consistency Analysis for High-Assurance Digital Documents," <em>IEEE Transactions on Information Forensics and Security</em>, vol. <strong>20</strong>, pp. <strong>3412–3425</strong>, (<strong>2025</strong>).
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

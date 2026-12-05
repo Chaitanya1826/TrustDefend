@@ -1,9 +1,20 @@
 const express = require('express');
 const router = express.Router();
-const { analyzeOpportunity, getUserVerifications, chatWithVerification, publishVerification, getCommunityVerifications, downloadPdf } = require('../controllers/verificationController');
+const { 
+  analyzeOpportunity, 
+  getUserVerifications, 
+  chatWithVerification, 
+  publishVerification, 
+  getCommunityVerifications, 
+  downloadPdf,
+  scanJobTextStandalone,
+  getLiveSearchSecurityStatus
+} = require('../controllers/verificationController');
 const { protect } = require('../middleware/authMiddleware');
 
+router.get('/security-status', getLiveSearchSecurityStatus); // Public audit endpoint for Guide / Examiners
 router.post('/analyze', protect, analyzeOpportunity);
+router.post('/scan-text', scanJobTextStandalone); // Instant EMSCAD Neural Text Scanner
 router.post('/download-pdf', downloadPdf); // Unprotected so HTML forms can POST to it
 router.get('/', protect, getUserVerifications);
 
