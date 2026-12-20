@@ -1,9 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Check, X } from 'lucide-react';
 import api from '../api/axios';
 import { GoogleLogin } from '@react-oauth/google';
+
+// Live password rules shown under the password field (mirror the submit-time validation)
+const PASSWORD_RULES = [
+  { label: 'At least 8 characters', test: (p) => p.length >= 8 },
+  { label: 'One uppercase letter', test: (p) => /[A-Z]/.test(p) },
+  { label: 'One lowercase letter', test: (p) => /[a-z]/.test(p) },
+  { label: 'One number', test: (p) => /\d/.test(p) },
+  { label: 'One special character (@$!%*?&)', test: (p) => /[@$!%*?&]/.test(p) },
+];
 
 export default function Signup() {
   const location = useLocation();
@@ -188,6 +197,23 @@ export default function Signup() {
                   )}
                 </div>
               ))}
+
+              {formData.password && (
+                <ul className="-mt-3 space-y-1" aria-live="polite">
+                  {PASSWORD_RULES.map((rule) => {
+                    const passed = rule.test(formData.password);
+                    return (
+                      <li
+                        key={rule.label}
+                        className={`flex items-center gap-1.5 text-xs transition-colors duration-200 ${passed ? 'text-green-600 dark:text-green-400' : 'text-brand-500 dark:text-brand-400'}`}
+                      >
+                        {passed ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
+                        {rule.label}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
 
               <div className="pt-2">
                 <button
