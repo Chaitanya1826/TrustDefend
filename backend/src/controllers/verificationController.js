@@ -33,8 +33,9 @@ let dataset2Cache = null;
 const dataset1Path = path.join(__dirname, '../../Dataset1.csv');
 const dataset2Path = path.join(__dirname, '../../Dataset2.csv');
 
-// --- SOTA EMSCAD MODEL & REPUTATION DATASET INTEGRATION ---
+// --- SOTA EMSCAD ML, DEEP LEARNING (MLP) & REPUTATION DATASET INTEGRATION ---
 const { predictJobScam } = require('../ml/emscadScorer');
+const { predictJobScamDL } = require('../ml/dlNeuralScorer');
 let companyReviews = null;
 const reviewsPath = path.join(__dirname, '../utils/company_reputation_reviews.json');
 try {
@@ -411,16 +412,33 @@ const analyzeOpportunity = async (req, res) => {
     let localModelIntel = '';
     const textToAnalyze = `${companyName || ''} ${roleTitle || ''} ${jobDescription || ''}`.trim();
     
-    // 1. EMSCAD SOTA Neural Classifier Check (Trained on 17,880 benchmark job postings)
+    // 1. EMSCAD ML (Logistic Regression) + Deep Learning (4-Layer MLP Neural Network) + Naive Bayes Check
     if (textToAnalyze.length > 10) {
       const emscadResult = predictJobScam(textToAnalyze);
+      const dlResult = predictJobScamDL(textToAnalyze);
+
       if (emscadResult && emscadResult.scamProbability >= 65.0) {
         riskScore += 40;
         const triggersText = emscadResult.topScamTriggers && emscadResult.topScamTriggers.length > 0 ? ` (Trigger terms: "${emscadResult.topScamTriggers.join('", "')}")` : '';
-        redFlags.push(`SOTA EMSCAD ML Model (98.83% benchmark accuracy) flagged this posting as high-risk deceptive semantics with ${emscadResult.scamProbability}% scam likelihood${triggersText}.`);
-        localModelIntel += `\n      [AI BENCHMARK ALERT]: Our local SOTA EMSCAD classifier (98.83% accuracy on 17,880 verified recruitment records) classified this text as ${emscadResult.verdict} (${emscadResult.scamProbability}% scam probability). Top linguistic deception triggers detected: [${(emscadResult.topScamTriggers || []).join(', ')}]. You MUST factor this verified pattern match into your final assessment.\n`;
+        redFlags.push(`EMSCAD ML Classifier (TF-IDF + Logistic Regression, 98.83% accuracy) flagged this posting with ${emscadResult.scamProbability}% scam likelihood${triggersText}.`);
+        localModelIntel += `\n      [AI BENCHMARK ALERT]: Our local EMSCAD ML classifier (98.83% accuracy on 17,880 verified recruitment records) classified this text as ${emscadResult.verdict} (${emscadResult.scamProbability}% scam probability). Top linguistic deception triggers detected: [${(emscadResult.topScamTriggers || []).join(', ')}]. You MUST factor this verified pattern match into your final assessment.\n`;
       } else if (emscadResult && emscadResult.scamProbability <= 25.0) {
-        localModelIntel += `\n      [AI BENCHMARK CONTEXT]: Local EMSCAD model classified the job description semantics as likely legitimate (${emscadResult.scamProbability}% scam likelihood).\n`;
+        localModelIntel += `\n      [AI BENCHMARK CONTEXT]: Local EMSCAD ML model classified the job description semantics as likely legitimate (${emscadResult.scamProbability}% scam likelihood).\n`;
+      }
+
+      if (dlResult && dlResult.scamProbability >= 65.0) {
+        riskScore += 30;
+        redFlags.push(`Deep Learning Neural Network (${dlResult.architecture}, ${dlResult.accuracy}% accuracy) flagged deceptive sequence patterns with ${dlResult.scamProbability}% scam probability.`);
+        localModelIntel += `\n      [DL NEURAL ALERT]: Our local 4-Layer Multi-Layer Perceptron Deep Neural Network (${dlResult.architecture}, ${dlResult.totalParameters} parameters) classified this text as ${dlResult.verdict} (${dlResult.scamProbability}% scam probability).\n`;
+      }
+
+      if (localScamModel) {
+        const nbClassifications = localScamModel.getClassifications(textToAnalyze.toLowerCase());
+        const scamEntry = nbClassifications.find(c => c.label === 'scam');
+        const safeEntry = nbClassifications.find(c => c.label === 'safe');
+        if (scamEntry && safeEntry && scamEntry.value > safeEntry.value && localScamModel.classify(textToAnalyze.toLowerCase()) === 'scam') {
+          localModelIntel += `\n      [NAIVE BAYES NLP CONTEXT]: Local Natural Naive Bayes classifier also matched historical community scam vocabulary.\n`;
+        }
       }
     }
 
@@ -818,6 +836,8 @@ const scanJobTextStandalone = async (req, res) => {
         }
         
         const result = predictJobScam(jobText);
+        const dlResult = predictJobScamDL(jobText);
+        const nbVerdict = localScamModel ? localScamModel.classify(jobText.toLowerCase()) : null;
         return res.json({
             success: true,
             fraudScore: result.scamProbability,
@@ -826,8 +846,13 @@ const scanJobTextStandalone = async (req, res) => {
             modelAccuracy: result.accuracy,
             f1Score: result.f1Score,
             topTriggers: result.topScamTriggers,
-            benchmark: "EMSCAD SOTA Neural (17,880 verified postings)",
-            source: "Tier 2 EMSCAD Neural Engine",
+            dlNeuralScore: dlResult.scamProbability,
+            dlVerdict: dlResult.verdict,
+            dlArchitecture: dlResult.architecture,
+            dlAccuracy: dlResult.accuracy,
+            naiveBayesVerdict: nbVerdict,
+            benchmark: "EMSCAD ML (Logistic Regression) + DL (4-Layer MLP Neural Network)",
+            source: "Tier 2 Hybrid ML + DL Engine",
             documentHash: docHash,
             documentHashAlgorithm: "SHA-256"
         });
