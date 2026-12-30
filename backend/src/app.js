@@ -27,6 +27,21 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 // Logging
 app.use(morgan('dev'));
 
+// Public health check (used by uptime monitors and Render's health check).
+// Registered before the rate limiter so monitoring pings never use up users' request quota.
+app.get('/api/health', (req, res) => {
+    const mongoose = require('mongoose');
+    const dbStates = ['disconnected', 'connected', 'connecting', 'disconnecting'];
+    const dbState = dbStates[mongoose.connection.readyState] || 'unknown';
+    res.status(dbState === 'connected' ? 200 : 503).json({
+        status: dbState === 'connected' ? 'ok' : 'degraded',
+        database: dbState,
+        verificationEngine: process.env.USE_GEMINI === 'true' ? 'gemini-with-offline-fallback' : 'offline',
+        uptimeSeconds: Math.round(process.uptime()),
+        timestamp: new Date().toISOString()
+    });
+});
+
 // Rate Limiting
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
