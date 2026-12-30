@@ -14,6 +14,7 @@ import Notifications from './pages/Notifications';
 import Feedback from './pages/Feedback';
 import ForgotPassword from './pages/ForgotPassword';
 import Security from './pages/Security';
+import NotFound from './pages/NotFound';
 import SidebarLayout from './components/SidebarLayout';
 import AdminRoute from './components/AdminRoute';
 import AdminLayout from './components/AdminLayout';
@@ -77,6 +78,7 @@ function AppContent() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>
